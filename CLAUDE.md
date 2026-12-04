@@ -44,6 +44,7 @@ wireframes/             old local files, git-ignored, only read when asked
 ```
 
 Imports: components from `@heyorca/ui`, tokens from `@heyorca/ui/tokens`, global theme CSS from `@heyorca/ui/theme.css`.
+Stateful components in `@heyorca/ui` start with `'use client'`, because the app imports the package from Server Components.
 
 ## Styling rules
 
