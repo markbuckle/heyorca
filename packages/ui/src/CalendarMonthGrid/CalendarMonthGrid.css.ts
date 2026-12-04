@@ -7,6 +7,9 @@ import { vars } from '../tokens/theme.css';
 export const card = style([
   glowCard,
   {
+    // Positioned so the grid's visually hidden (absolute) text is clipped by this scroller
+    // instead of widening the page on small screens.
+    position: 'relative',
     borderRadius: vars.radius['3xl'],
     overflowX: 'auto',
   },

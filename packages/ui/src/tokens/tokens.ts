@@ -335,8 +335,9 @@ export const illustration = {
   orcaOutline: '#FAFAF9',
 } as const;
 
-/** Landing layout widths from the wireframe. Keys are named by use. */
+/** Layout widths from the wireframes. Keys are named by use. */
 export const size = {
+  sidebar: '248px', // dashboard sidebar (wireframe flex: 1 1 248px; it barely grows)
   content: '1200px', // header, hero and footer content width
   preview: '1040px', // hero product preview
   heading: '900px', // hero heading measure
