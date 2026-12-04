@@ -42,7 +42,7 @@ Requires Node 22+ and pnpm 11 (`corepack enable`).
 
 ```sh
 pnpm install
-pnpm dev          # web app on http://localhost:3000
+pnpm start        # web app on http://localhost:3000
 pnpm storybook    # component library on http://localhost:6006
 ```
 
@@ -50,7 +50,7 @@ pnpm storybook    # component library on http://localhost:6006
 
 | Script           | What it does                                                           |
 | ---------------- | ---------------------------------------------------------------------- |
-| `pnpm dev`       | Run the web app in development                                         |
+| `pnpm start`     | Run the web app in development                                         |
 | `pnpm build`     | Build the static export (`apps/web/out`)                               |
 | `pnpm lint`      | ESLint, then Prettier check                                            |
 | `pnpm format`    | Prettier write                                                         |
