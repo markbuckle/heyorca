@@ -21,6 +21,13 @@ describe('Button', () => {
     expect(screen.getByRole('button').className).not.toBe(primary);
   });
 
+  it('defaults to the secondary variant', () => {
+    const { rerender } = render(<Button>Go</Button>);
+    const fallback = screen.getByRole('button').className;
+    rerender(<Button variant="secondary">Go</Button>);
+    expect(screen.getByRole('button').className).toBe(fallback);
+  });
+
   it('calls onClick when pressed', async () => {
     const onClick = vi.fn();
     render(<Button onClick={onClick}>Save</Button>);

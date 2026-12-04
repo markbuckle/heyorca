@@ -265,6 +265,7 @@ export const space = {
   '4.5': '18px',
   '5': '20px',
   '6': '24px',
+  '7.5': '30px',
   '8': '32px',
   '9': '36px',
   '10': '40px',
@@ -319,7 +320,19 @@ export const letterSpacing = {
   wider: '0.04em', // PRO badge
 } as const;
 
+/**
+ * Fixed illustration colours: the orca theme-toggle icons look the same in both themes
+ * (pink-and-white = light, black-and-white = dark).
+ */
+export const illustration = {
+  orcaPink: '#D61F69',
+  orcaWhite: '#FFFFFF',
+  orcaInk: '#0B0D10',
+  orcaOutline: '#FAFAF9',
+} as const;
+
 export const staticTokens = {
+  illustration,
   radius,
   space,
   fontFamily,
