@@ -1,0 +1,48 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [".prettierrc.json", "packages/config-typescript/*.json"],
+  "tasks": {
+    "tokens:build": {
+      "inputs": ["src/**", "scripts/**", "package.json"],
+      "outputs": ["dist/**"]
+    },
+    "build": {
+      "dependsOn": ["^build", "tokens:build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!wireframes/**",
+        "!**/*.stories.tsx",
+        "!**/*.test.*",
+        "!e2e/**"
+      ],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "out/**", "storybook-static/**"]
+    },
+    "dev": {
+      "dependsOn": ["^tokens:build"],
+      "cache": false,
+      "persistent": true
+    },
+    "storybook": {
+      "dependsOn": ["^tokens:build"],
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {
+      "dependsOn": ["^tokens:build"],
+      "inputs": ["$TURBO_DEFAULT$", "!wireframes/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^tokens:build", "tokens:build"],
+      "inputs": ["$TURBO_DEFAULT$", "!wireframes/**"]
+    },
+    "test": {
+      "dependsOn": ["^tokens:build", "tokens:build"],
+      "inputs": ["$TURBO_DEFAULT$", "!wireframes/**"]
+    },
+    "test:e2e": {
+      "dependsOn": ["build"],
+      "inputs": ["$TURBO_DEFAULT$", "!wireframes/**"],
+      "outputs": ["playwright-report/**", "test-results/**"]
+    }
+  }
+}

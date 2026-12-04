@@ -1,0 +1,6 @@
+/* Storybook canvas only: paint the themed background and use the body font stack. */
+body {
+  background: var(--ho-color-bg);
+  color: var(--ho-color-text);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}

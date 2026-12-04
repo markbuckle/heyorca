@@ -1,0 +1,12 @@
+openapi: 3.1.0
+info:
+  title: HeyOrca Concept API
+  version: 0.0.0
+  description: >
+    Contract stub for the planned Laravel REST API (apps/api). Concept redesign by
+    Mark Buckle. Not affiliated with or endorsed by HeyOrca.
+servers:
+  - url: http://localhost:8000/api
+paths: {}
+components:
+  schemas: {}

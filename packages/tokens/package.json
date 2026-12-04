@@ -1,0 +1,33 @@
+{
+  "name": "@heyorca/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css.ts",
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./src/theme.css.ts",
+    "./css/*": "./dist/css/*",
+    "./json": "./dist/json/tokens.json"
+  },
+  "scripts": {
+    "tokens:build": "tsx scripts/build.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@heyorca/config-eslint": "workspace:*",
+    "@heyorca/config-typescript": "workspace:*",
+    "@types/node": "^26.6.11",
+    "eslint": "catalog:",
+    "style-dictionary": "^5.8.0",
+    "tsx": "^4.23.15",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@vanilla-extract/css": "^1.21.3"
+  }
+}
