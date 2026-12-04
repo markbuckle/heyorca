@@ -1,0 +1,16 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Dark.dc.html": {"expand": "fill", "h": 935, "is_interactive": true, "title": "Calendar — Dark", "w": 1440, "x": 1520, "y": 0},
+    "Main.dc.html": {"expand": "fill", "h": 935, "is_interactive": true, "title": "Calendar — Light", "w": 1440, "x": 0, "y": 0},
+    "Landing.dc.html": {"expand": "fill", "h": 1460, "is_interactive": true, "title": "Landing — Header, hero, footer", "w": 1440, "x": 0, "y": 1055}
+  },
+  "createdOnFiles": {"at": "2026-12-03T22:55:00Z", "v": 1},
+  "designSystems": [],
+  "launch": {"view": "canvas"},
+  "notes": {},
+  "order": ["Main.dc.html", "Dark.dc.html", "Landing.dc.html"],
+  "pages": [],
+  "title": "HeyOrca Dashboard — Calendar"
+}
