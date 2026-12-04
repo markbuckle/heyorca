@@ -3,7 +3,7 @@
 Guidance for AI sessions in this repo. Read this first, then README.md.
 
 ## Context
- 
+
 Portfolio prototype for Mark Buckle's application to HeyOrca's **Senior UX Developer** role (deadline Dec 18, 2026).
 
 It is a **concept redesign**: an enhanced version of HeyOrca's existing brand, not a new brand.
@@ -11,13 +11,13 @@ Every page must keep the footer line exactly: `Concept redesign by Mark Buckle. 
 Never use HeyOrca's real logos, customer logos or customer data. Use fictional or placeholder content only.
 
 ## Maintaining this file
- 
+
 - **Ask Mark before changing CLAUDE.md**, every time. Show the exact lines you want to add, change or remove, and wait for a yes.
 - If a task produces a decision that will likely apply to similar styles or components later (a new token or glow recipe, a component pattern, an accessibility approach, a tooling rule), ask Mark: "Should I add this to CLAUDE.md?" Propose the wording. Don't add it on your own.
 - Keep it short. Prefer updating an existing rule over adding a new one, and point to code instead of copying it.
 
 ## How we work
- 
+
 - **One step at a time.** Build only what the current task asks for. Don't start the next page, the API or mobile early.
 - **Plan first.** For anything bigger than a small fix, show a short plan (files, components, decisions) and wait for approval.
 - **Design is the source of truth.** Designs are made on the Claude design canvas and exported to `design-reference/`
@@ -28,7 +28,7 @@ Never use HeyOrca's real logos, customer logos or customer data. Use fictional o
 - Commit on a feature branch. Never push or force-push unless asked.
 
 ## Repo map
- 
+
 ```
 apps/web/               Next.js App Router, static export (output: 'export'), webpack
   src/app/page.tsx                    landing  → /
@@ -46,7 +46,7 @@ wireframes/             old local files, git-ignored, only read when asked
 Imports: components from `@heyorca/ui`, tokens from `@heyorca/ui/tokens`, global theme CSS from `@heyorca/ui/theme.css`.
 
 ## Styling rules
- 
+
 - Styles live in vanilla-extract `.css.ts` files. No inline `style={}` for design values, no runtime CSS-in-JS, no Tailwind.
 - **Never hardcode** colours, gradients, shadows, spacing, radii or font sizes. Use `vars` from `@heyorca/ui/tokens`.
   New value → add it to `tokens.ts` (light AND dark for colours) and use it via `vars`.
@@ -55,7 +55,7 @@ Imports: components from `@heyorca/ui`, tokens from `@heyorca/ui/tokens`, global
 - Current Fonts: Bricolage Grotesque (display, `vars.fontFamily.display`), Inter (body). These may change or new ones may be added.
 
 ### Look and feel (may vary slightly as we progress)
- 
+
 - Light: page `#FAFAF9`, ink `#0B0D10`, brand pink `#D61F69` (white text OK). Dark: page `#0B0D10`, surfaces `#1C1C1B`, pink `#FF5CA8`.
 - Primary buttons: light uses a subtle gradient `#FF7AB8 → #F24D9C`; dark uses solid `#FF5CA8`. Both use **ink text**,
   because white on bright pink fails contrast.
@@ -76,9 +76,8 @@ Imports: components from `@heyorca/ui`, tokens from `@heyorca/ui/tokens`, global
 - Each new route gets a Playwright smoke test in `apps/web/e2e/` that runs axe in both themes.
 - Each new component gets a story (checked by the Storybook a11y addon) and a unit test.
 
-
 ## Static export constraints
- 
+
 Mock data lives in typed fixtures (`apps/web/src/fixtures`) shaped like future REST responses, so it can later be swapped for the Laravel API.
 
 ## Tooling notes
@@ -89,24 +88,23 @@ Mock data lives in typed fixtures (`apps/web/src/fixtures`) shaped like future R
 - The web app builds with webpack (`--webpack`), not Turbopack. See the README's Decisions section.
 
 ## Definition of done (every task)
- 
- ```sh
+
+```sh
 pnpm lint && pnpm typecheck && pnpm test
 ```
 
 All must pass. For UI or route changes, also run `pnpm build && pnpm test:e2e`.
 
-UI or route changes also need `pnpm build && pnpm test:e2e`. New components need a story (a11y addon clean in both
-themes) and a unit test. New routes need an e2e + axe test in both themes.
+New components need a story (a11y addon clean in both themes) and a unit test. New routes need an e2e + axe test in both themes.
 Finish with a short summary: what changed, decisions made, anything that differs from the design, and TODOs.
 If the task completes a roadmap item, tick its checkbox in `README.md` and update that milestone's status and progress bar
 (10 blocks, filled in proportion to the items ticked). Status is plain text: Done, In progress, Not started or Optional.
 No emoji or icon characters in docs, commit messages or UI copy.
 
 ## Icons & Logos
- 
-Custom Logos being being designed in Figma (roadmap milestone 3). Until it lands, use simple inline stroke SVGs. Ask me (Mark) before you adjust any Logos. 
 
+Custom Logos being designed in Figma (roadmap milestone 3). Until it lands, use simple inline stroke SVGs
 (`aria-hidden="true"`, `currentColor`) collected in one icons module, so they're easy to swap for the Figma set later.
+Ask me (Mark) before you adjust any Logos.
 
 Icons are to be determined.
