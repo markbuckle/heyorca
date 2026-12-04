@@ -335,9 +335,23 @@ export const illustration = {
   orcaOutline: '#FAFAF9',
 } as const;
 
+/** Landing layout widths from the wireframe. Keys are named by use. */
+export const size = {
+  content: '1200px', // header, hero and footer content width
+  preview: '1040px', // hero product preview
+  heading: '900px', // hero heading measure
+  lede: '620px', // hero lede measure
+  feedbackCard: '300px',
+  emailField: '280px',
+  previewDay: '240px', // preview day column min height
+  footerBrand: '260px', // footer brand block flex basis
+  footerColumn: '150px', // footer link column flex basis
+} as const;
+
 export const staticTokens = {
   illustration,
   radius,
+  size,
   space,
   fontFamily,
   fontWeight,

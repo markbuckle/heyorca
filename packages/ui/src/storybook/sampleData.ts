@@ -1,7 +1,10 @@
 // Story-only sample data, copied from the wireframe's renderVals() (design-reference/Main.dc.html).
 // The app's real mock data lives in apps/web/src/fixtures.
 import type { CalendarEvent, CalendarHoliday } from '../CalendarMonthGrid/CalendarMonthGrid';
+import type { PreviewDay } from '../ProductPreviewCard/ProductPreviewCard';
 import type { SidebarLink } from '../Sidebar/Sidebar';
+import type { FooterColumn, FooterLink } from '../SiteFooter/SiteFooter';
+import type { SiteLink } from '../SiteHeader/SiteHeader';
 
 const NETWORKS: Record<string, string> = {
   IG: 'Instagram',
@@ -10,6 +13,7 @@ const NETWORKS: Record<string, string> = {
   PI: 'Pinterest',
   GB: 'Google Business Profile',
   YT: 'YouTube',
+  TT: 'TikTok',
 };
 
 const post = (
@@ -65,3 +69,56 @@ export const sampleLinks: SidebarLink[] = [
 ];
 
 export const sampleWorkspaces = [{ id: 'markmade', name: 'MarkMade', plan: 'Free plan' }];
+
+// Landing page (design-reference/Landing.dc.html).
+
+export const sampleSiteLinks: SiteLink[] = [
+  { label: 'Features', href: '#features' },
+  { label: 'For agencies', href: '#agencies' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Resources', href: '#resources' },
+];
+
+const preview = (
+  id: string,
+  networkCode: string,
+  title: string,
+  status: CalendarEvent['status'],
+) => ({ id, networkCode, networkName: NETWORKS[networkCode] ?? networkCode, title, status });
+
+export const samplePreviewWeek: PreviewDay[] = [
+  {
+    date: '2026-12-07',
+    posts: [
+      preview('w1', 'IG', 'Holiday hours are here', 'approved'),
+      preview('w2', 'IN', 'Team spotlight', 'scheduled'),
+    ],
+  },
+  { date: '2026-12-08', posts: [preview('w3', 'FB', 'Gift guide: local makers', 'revision')] },
+  {
+    date: '2026-12-09',
+    posts: [
+      preview('w4', 'TT', 'Packing day, sped up', 'awaiting'),
+      preview('w5', 'PI', 'Winter tablescapes', 'scheduled'),
+    ],
+  },
+  { date: '2026-12-10', posts: [preview('w6', 'IG', 'Behind the scenes', 'approved')] },
+  {
+    date: '2026-12-11',
+    posts: [
+      preview('w7', 'YT', 'Holiday recap reel', 'awaiting'),
+      preview('w8', 'GB', 'Extended hours', 'scheduled'),
+    ],
+  },
+];
+
+const links = (...labels: string[]): FooterLink[] =>
+  labels.map((label) => ({ label, href: '#footer' }));
+
+export const sampleFooterColumns: FooterColumn[] = [
+  { title: 'Product', links: links('Scheduling', 'Approvals', 'Inbox', 'Reports', 'Listening') },
+  { title: 'Resources', links: links('Blog', 'Help centre', 'Webinars', 'Social trends') },
+  { title: 'Company', links: links('About', 'Careers', 'Customer care', 'Contact') },
+];
+
+export const sampleLegalLinks: FooterLink[] = links('Privacy', 'Terms', 'Accessibility');

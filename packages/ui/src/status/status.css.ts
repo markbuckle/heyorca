@@ -12,3 +12,10 @@ export const statusTone = styleVariants(
     ]),
   ) as Record<(typeof statusNames)[number], { background: string; color: string }>,
 );
+
+/** A solid status dot in the status text colour (the feedback card's "just now" dot). */
+export const statusDot = styleVariants(
+  Object.fromEntries(
+    statusNames.map((s) => [s, { background: vars.color.status[s].fg }]),
+  ) as Record<(typeof statusNames)[number], { background: string }>,
+);

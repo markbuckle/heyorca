@@ -12,12 +12,19 @@ export type { CalendarDay } from './CalendarMonthGrid/dates';
 export {
   addDays,
   formatDayLong,
+  formatDayShort,
   formatMonth,
   formatTime,
   monthGrid,
 } from './CalendarMonthGrid/dates';
+export type { EmailCaptureProps } from './EmailCapture/EmailCapture';
+export { EmailCapture } from './EmailCapture/EmailCapture';
 export type { EventChipProps } from './EventChip/EventChip';
 export { EventChip } from './EventChip/EventChip';
+export type { FeedbackCardProps } from './FeedbackCard/FeedbackCard';
+export { FeedbackCard } from './FeedbackCard/FeedbackCard';
+export type { HeroProps } from './Hero/Hero';
+export { Hero } from './Hero/Hero';
 export type { HolidayLabelProps } from './HolidayLabel/HolidayLabel';
 export { HolidayLabel } from './HolidayLabel/HolidayLabel';
 export type { IconButtonProps } from './IconButton/IconButton';
@@ -26,11 +33,21 @@ export type { IconName, IconProps } from './icons/icons';
 export { Icon, iconNames, LogoMark, OrcaDarkIcon, OrcaLightIcon } from './icons/icons';
 export type { NavItemProps } from './NavItem/NavItem';
 export { NavItem } from './NavItem/NavItem';
+export type {
+  PreviewDay,
+  PreviewPost,
+  ProductPreviewCardProps,
+} from './ProductPreviewCard/ProductPreviewCard';
+export { ProductPreviewCard } from './ProductPreviewCard/ProductPreviewCard';
 export * as glow from './recipes/glow.css';
 export type { SegmentedControlProps, SegmentedOption } from './SegmentedControl/SegmentedControl';
 export { SegmentedControl } from './SegmentedControl/SegmentedControl';
 export type { SidebarLink, SidebarProps } from './Sidebar/Sidebar';
 export { Sidebar } from './Sidebar/Sidebar';
+export type { FooterColumn, FooterLink, SiteFooterProps } from './SiteFooter/SiteFooter';
+export { DISCLAIMER, SiteFooter } from './SiteFooter/SiteFooter';
+export type { SiteHeaderProps, SiteLink } from './SiteHeader/SiteHeader';
+export { SiteHeader } from './SiteHeader/SiteHeader';
 export type { SplitButtonItem, SplitButtonProps } from './SplitButton/SplitButton';
 export { SplitButton } from './SplitButton/SplitButton';
 export { legendOrder, statusMeta } from './status/status';

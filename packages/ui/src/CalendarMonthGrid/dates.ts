@@ -59,6 +59,10 @@ const monthYear = fmt({ month: 'long', year: 'numeric' });
 export const formatDayLong = (iso: string) =>
   `${weekdayLong.format(toUtc(iso))}, ${monthDay.format(toUtc(iso))}`;
 
+/** "Mon 7" */
+export const formatDayShort = (iso: string) =>
+  `${weekdayShort.format(toUtc(iso))} ${toUtc(iso).getUTCDate()}`;
+
 /** "December 2026" */
 export const formatMonth = (month: string) => monthYear.format(toUtc(`${month}-01`));
 

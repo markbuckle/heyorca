@@ -1,4 +1,12 @@
-import { addDays, formatDayLong, formatMonth, formatTime, monthGrid, weekdayNames } from './dates';
+import {
+  addDays,
+  formatDayLong,
+  formatDayShort,
+  formatMonth,
+  formatTime,
+  monthGrid,
+  weekdayNames,
+} from './dates';
 
 describe('calendar dates', () => {
   it('builds whole weeks around December 2026', () => {
@@ -21,6 +29,7 @@ describe('calendar dates', () => {
 
   it('formats days, months and weekday names', () => {
     expect(formatDayLong('2026-12-03')).toBe('Thursday, December 3');
+    expect(formatDayShort('2026-12-07')).toBe('Mon 7');
     expect(formatMonth('2026-12')).toBe('December 2026');
     expect(weekdayNames()[0]).toEqual({ short: 'Sun', long: 'Sunday' });
     expect(weekdayNames()[6]).toEqual({ short: 'Sat', long: 'Saturday' });
