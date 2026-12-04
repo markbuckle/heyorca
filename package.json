@@ -1,0 +1,33 @@
+{
+  "name": "heyorca",
+  "private": true,
+  "type": "module",
+  "description": "Concept redesign of the HeyOrca landing page and dashboard. Portfolio prototype.",
+  "packageManager": "pnpm@11.24.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @heyorca/web dev",
+    "build": "pnpm --filter @heyorca/web build",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @heyorca/web test:e2e",
+    "storybook": "pnpm --filter @heyorca/ui storybook"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@next/eslint-plugin-next": "^16.5.0",
+    "eslint": "catalog:",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "catalog:",
+    "typescript-eslint": "^8.74.0"
+  }
+}

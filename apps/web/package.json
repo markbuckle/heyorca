@@ -1,0 +1,30 @@
+{
+  "name": "@heyorca/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "serve out -l 3000",
+    "typecheck": "tsc",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@heyorca/ui": "workspace:*",
+    "@vanilla-extract/css": "^1.21.3",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vanilla-extract/next-plugin": "^2.5.2",
+    "serve": "^14.2.8",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,11 @@
+wireframes/
+design-reference/
+pnpm-lock.yaml
+node_modules/
+dist/
+.next/
+out/
+storybook-static/
+coverage/
+playwright-report/
+test-results/

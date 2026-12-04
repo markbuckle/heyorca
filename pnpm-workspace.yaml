@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Dependency build scripts are blocked by default. Only these are allowed to run.
+allowBuilds:
+  '@swc/core': true # always installed by @vanilla-extract/next-plugin (via its turbopack-plugin)
+  esbuild: true # vite, vitest, storybook, vanilla-extract
+
+# Shared versions. TypeScript and ESLint are pinned below the latest major for plugin
+# compatibility (typescript-eslint supports TS <6.1; eslint-plugin-react and jsx-a11y support ESLint <=9).
+catalog:
+  typescript: ~6.0.3
+  eslint: ^9.39.5
