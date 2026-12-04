@@ -101,7 +101,7 @@ Built one step at a time, with each page designed and approved before it's coded
 | #   | Milestone                               | Status      | Progress         |
 | --- | --------------------------------------- | ----------- | ---------------- |
 | 1   | Scaffold                                | Done        | `██████████` 5/5 |
-| 2   | Landing page + Calendar (design → code) | In progress | `████░░░░░░` 2/5 |
+| 2   | Landing page + Calendar (design → code) | In progress | `██████░░░░` 3/5 |
 | 3   | Custom icon set (Figma)                 | Not started | `░░░░░░░░░░` 0/4 |
 | 4   | Remaining dashboard pages               | Not started | `░░░░░░░░░░` 0/9 |
 | 5   | Laravel REST API                        | Not started | `░░░░░░░░░░` 0/4 |
@@ -124,7 +124,7 @@ Status: In progress
 
 - [x] Calendar page designed (light + dark, glow surfaces, orca theme toggle)
 - [x] Landing page designed (header, hero, footer)
-- [ ] Tokens and glow recipes extracted from the designs, with a contrast test
+- [x] Tokens and glow recipes extracted from the designs, with a contrast test
 - [ ] Components built in `@heyorca/ui` with stories and tests
 - [ ] Pages built at `/` and `/app/calendar`, with e2e + axe and keyboard tests in both themes
 
