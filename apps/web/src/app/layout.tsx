@@ -1,4 +1,4 @@
-import '@heyorca/tokens/theme.css';
+import '@heyorca/ui/theme.css';
 import '@/styles/global.css';
 
 import type { Metadata } from 'next';

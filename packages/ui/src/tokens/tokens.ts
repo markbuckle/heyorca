@@ -1,6 +1,6 @@
 /**
  * Design tokens: the single source of truth for both themes.
- * Style Dictionary (scripts/build.ts) and the vanilla-extract theme (theme.css.ts) both read from here.
+ * The vanilla-extract theme (theme.css.ts) turns these into --ho-* CSS custom properties.
  * Seed values: to be refined when the wireframes are converted.
  */
 
@@ -113,7 +113,7 @@ export type StaticTokens = typeof staticTokens;
 /** Prefix for every generated CSS custom property, e.g. --ho-color-bg. */
 export const cssPrefix = 'ho';
 
-/** camelCase or numeric key to kebab-case, matching Style Dictionary's name/kebab transform. */
+/** camelCase key to kebab-case for CSS variable names, e.g. surfaceSunken -> surface-sunken. */
 export const toKebab = (key: string): string =>
   key
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')

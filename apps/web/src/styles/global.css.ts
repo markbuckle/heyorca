@@ -1,4 +1,4 @@
-import { vars } from '@heyorca/tokens/theme.css';
+import { vars } from '@heyorca/ui/tokens';
 import { globalStyle } from '@vanilla-extract/css';
 
 globalStyle('*, *::before, *::after', { boxSizing: 'border-box' });

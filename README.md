@@ -7,16 +7,15 @@ social media dashboard, starting with the Calendar page.
 
 ## Stack
 
-| Area          | Choice                                                                    |
-| ------------- | ------------------------------------------------------------------------- |
-| Monorepo      | pnpm workspaces + Turborepo                                               |
-| Web app       | Next.js (App Router), React 19, TypeScript strict, static export          |
-| Styling       | vanilla-extract (zero-runtime CSS-in-TS), Radix primitives                |
-| Design tokens | TypeScript source → Style Dictionary (CSS variables + JSON)               |
-| Components    | `@heyorca/ui`, documented in Storybook with the a11y addon                |
-| Testing       | Vitest + Testing Library, Playwright + axe, Lighthouse CI                 |
-| Quality       | ESLint (typescript-eslint, react, react-hooks, jsx-a11y strict), Prettier |
-| Hosting       | Cloudflare Pages (static)                                                 |
+| Area       | Choice                                                                    |
+| ---------- | ------------------------------------------------------------------------- |
+| Monorepo   | pnpm workspaces                                                           |
+| Web app    | Next.js (App Router), React 19, TypeScript strict, static export          |
+| Styling    | vanilla-extract (zero-runtime CSS-in-TS), Radix primitives                |
+| Components | `@heyorca/ui` (incl. design tokens), documented in Storybook + a11y addon |
+| Testing    | Vitest + Testing Library (ui), Playwright + axe (web)                     |
+| Quality    | ESLint (typescript-eslint, react, react-hooks, jsx-a11y strict), Prettier |
+| Hosting    | Cloudflare Pages (static)                                                 |
 
 ## Getting started
 
@@ -30,19 +29,16 @@ pnpm storybook    # component library on http://localhost:6006
 
 ## Scripts
 
-| Script              | What it does                                                           |
-| ------------------- | ---------------------------------------------------------------------- |
-| `pnpm dev`          | Run the web app in development                                         |
-| `pnpm build`        | Build tokens, ui and the static export (`apps/web/out`)                |
-| `pnpm lint`         | ESLint in every package                                                |
-| `pnpm typecheck`    | `tsc --noEmit` in every package                                        |
-| `pnpm test`         | Unit tests (Vitest)                                                    |
-| `pnpm test:e2e`     | Playwright smoke tests in light and dark, failing on any axe violation |
-| `pnpm storybook`    | Storybook for `@heyorca/ui`                                            |
-| `pnpm tokens:build` | Generate CSS variables and JSON from the token source                  |
-| `pnpm format`       | Prettier                                                               |
-
-Lighthouse CI: `pnpm --filter @heyorca/web lhci` after a build.
+| Script           | What it does                                                           |
+| ---------------- | ---------------------------------------------------------------------- |
+| `pnpm dev`       | Run the web app in development                                         |
+| `pnpm build`     | Build the static export (`apps/web/out`)                               |
+| `pnpm lint`      | ESLint, then Prettier check                                            |
+| `pnpm format`    | Prettier write                                                         |
+| `pnpm typecheck` | `tsc` in every package                                                 |
+| `pnpm test`      | Unit tests (Vitest, in `packages/ui`)                                  |
+| `pnpm test:e2e`  | Playwright smoke tests in light and dark, failing on any axe violation |
+| `pnpm storybook` | Storybook for `@heyorca/ui`                                            |
 
 ## Folder map
 
@@ -50,25 +46,36 @@ Lighthouse CI: `pnpm --filter @heyorca/web lhci` after a build.
 apps/
   web/                 Next.js app: landing (/) and dashboard (/app/calendar)
 packages/
-  tokens/              Design tokens: source of truth for both themes
   ui/                  Component library + Storybook
-  config-typescript/   Shared strict tsconfig bases
-  config-eslint/       Shared ESLint flat config
-contracts/             OpenAPI contract for the planned Laravel API
+    src/tokens/        Design tokens: source of truth for both themes
 design-reference/      Wireframe exports used as the design reference
-docs/adr/              Architecture decision records
-.github/workflows/     CI
+eslint.config.js       Single ESLint config for the repo
+tsconfig.base.json     Strict TypeScript base, extended by each package
 ```
 
 Planned, not created yet: `apps/api` (Laravel REST API) and `apps/mobile` (Expo app).
+
+## Decisions
+
+- **Monorepo with two workspaces.** `apps/web` and `packages/ui` share components and tokens
+  through `workspace:*`. `ui` ships TypeScript source; Next, Storybook and Vitest compile it, so
+  there is no package build step.
+- **vanilla-extract for styling.** Styles compile to static CSS at build time: no style runtime,
+  works with Server Components, and token references are type-checked.
+- **Tokens live in `ui` as TypeScript and CSS variables.** `packages/ui/src/tokens/tokens.ts` holds
+  the values; a vanilla-extract global theme turns them into `--ho-*` custom properties, switched by
+  `data-theme` on `<html>`. Import `vars` from `@heyorca/ui/tokens`.
+- **Static export for Cloudflare Pages.** `output: 'export'`, no server-only features. The theme is
+  picked by a tiny inline script before first paint, since there is no server to read a cookie.
+- **webpack instead of Turbopack.** vanilla-extract's Turbopack plugin needs SWC's native binary,
+  which refuses to load on Windows machines where the drive root lets other users replace files.
+  webpack works everywhere, so `dev` and `build` use `--webpack`.
+- **Pinned TypeScript and ESLint.** The pnpm `catalog:` pins TypeScript 6.0 (typescript-eslint
+  supports < 6.1) and ESLint 9 (eslint-plugin-react and jsx-a11y don't support 10 yet).
 
 ## Roadmap
 
 1. Landing page and Calendar page, built from the wireframes
 2. The other dashboard pages
-3. Laravel REST API (`apps/api`), described by `contracts/openapi.yaml`
-4. Optional Expo app (`apps/mobile`), reusing the token JSON export
-
-## Architecture decisions
-
-See [docs/adr](docs/adr).
+3. Laravel REST API (`apps/api`)
+4. Optional Expo app (`apps/mobile`)

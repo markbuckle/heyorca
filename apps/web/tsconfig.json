@@ -1,7 +1,9 @@
 {
-  "extends": "@heyorca/config-typescript/nextjs.json",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "types": ["vitest/globals", "@testing-library/jest-dom"],
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
     "paths": { "@/*": ["./src/*"] }
   },
   "include": ["next-env.d.ts", "src", "e2e", "*.ts", ".next/types/**/*.ts"],

@@ -1,4 +1,4 @@
-import '@heyorca/tokens/theme.css';
+import '../src/tokens/theme.css';
 import './preview.css';
 
 import type { Decorator, Preview } from '@storybook/react-vite';

@@ -1,6 +1,7 @@
 {
-  "extends": "@heyorca/config-typescript/react-library.json",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "jsx": "react-jsx",
     "types": ["vitest/globals", "@testing-library/jest-dom"]
   },
   "include": ["src", ".storybook", "vitest.config.ts", "vitest.setup.ts"]

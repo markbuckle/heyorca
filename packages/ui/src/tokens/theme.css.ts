@@ -5,7 +5,7 @@ import { color, cssPrefix, staticTokens, toKebab } from './tokens';
 const varName = (_value: string | null, path: string[]) =>
   `${cssPrefix}-${path.map(toKebab).join('-')}`;
 
-/** Theme-dependent colour contract: --ho-color-* (same names Style Dictionary emits). */
+/** Theme-dependent colour contract: --ho-color-* (--ho-color-bg, ...). */
 const colorVars = createGlobalThemeContract({ color: color.light }, varName);
 
 /** Theme-independent contract: --ho-radius-*, --ho-space-*, --ho-font-size-*, ... */

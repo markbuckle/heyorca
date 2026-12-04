@@ -1,4 +1,4 @@
-import { vars } from '@heyorca/tokens/theme.css';
+import { vars } from '@heyorca/ui/tokens';
 import { globalStyle, style } from '@vanilla-extract/css';
 
 export const shell = style({

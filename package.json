@@ -8,32 +8,26 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
-    "test:e2e": "turbo run test:e2e",
-    "storybook": "turbo run storybook",
-    "tokens:build": "turbo run tokens:build",
+    "dev": "pnpm --filter @heyorca/web dev",
+    "build": "pnpm --filter @heyorca/web build",
+    "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "prepare": "husky"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,mjs,cjs}": [
-      "eslint --fix --no-warn-ignored",
-      "prettier --write"
-    ],
-    "*.{json,md,yml,yaml,css}": "prettier --write"
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @heyorca/web test:e2e",
+    "storybook": "pnpm --filter @heyorca/ui storybook"
   },
   "devDependencies": {
-    "@heyorca/config-eslint": "workspace:*",
+    "@eslint/js": "^9.39.5",
+    "@next/eslint-plugin-next": "^16.5.0",
     "eslint": "catalog:",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "globals": "^17.15.0",
     "prettier": "^3.10.2",
-    "turbo": "^2.11.13",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "typescript-eslint": "^8.74.0"
   }
 }

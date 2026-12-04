@@ -2,7 +2,6 @@ wireframes/
 .vscode/
 
 node_modules/
-.turbo/
 dist/
 .next/
 out/
@@ -10,7 +9,6 @@ storybook-static/
 coverage/
 playwright-report/
 test-results/
-.lighthouseci/
 *.tsbuildinfo
 next-env.d.ts
 .env*

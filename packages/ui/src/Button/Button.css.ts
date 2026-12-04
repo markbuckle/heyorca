@@ -1,5 +1,6 @@
-import { vars } from '@heyorca/tokens/theme.css';
 import { recipe, type RecipeVariants } from '@vanilla-extract/recipes';
+
+import { vars } from '../tokens/theme.css';
 
 export const button = recipe({
   base: {
