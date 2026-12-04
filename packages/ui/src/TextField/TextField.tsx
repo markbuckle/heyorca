@@ -1,5 +1,6 @@
 import { type ComponentPropsWithRef, useId } from 'react';
 
+import { visuallyHidden } from '../recipes/visuallyHidden.css';
 import * as styles from './TextField.css';
 
 export type TextFieldProps = Omit<ComponentPropsWithRef<'input'>, 'id'> & {
@@ -25,7 +26,7 @@ export function TextField({
   const inputId = id ?? generatedId;
   return (
     <div className={[styles.field, className].filter(Boolean).join(' ')}>
-      <label htmlFor={inputId} className={hideLabel ? styles.visuallyHidden : styles.label}>
+      <label htmlFor={inputId} className={hideLabel ? visuallyHidden : styles.label}>
         {label}
       </label>
       <input id={inputId} type={type} className={styles.input} {...props} />

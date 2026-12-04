@@ -265,17 +265,21 @@ export const space = {
   '4.5': '18px',
   '5': '20px',
   '6': '24px',
+  '6.5': '26px', // calendar day number
   '7.5': '30px',
   '8': '32px',
   '9': '36px',
+  '9.5': '38px', // nav item
   '10': '40px',
   '11': '44px',
   '12': '48px',
+  '13': '52px', // workspace switcher
   '14': '56px',
   '16': '64px',
   '18': '72px',
   '20': '80px',
   '24': '96px',
+  '32': '128px', // calendar day cell min height
 } as const;
 
 /** Font families resolve to the CSS variables that next/font sets, with system fallbacks. */
@@ -342,6 +346,14 @@ export const staticTokens = {
   letterSpacing,
 };
 export type StaticTokens = typeof staticTokens;
+
+/**
+ * Media queries (CSS variables can't be used in media conditions, so these are plain strings).
+ * `stacked`: below ~900px the dashboard sidebar stacks above the content.
+ */
+export const media = {
+  stacked: 'screen and (max-width: 899px)',
+} as const;
 
 /** Prefix for every generated CSS custom property, e.g. --ho-color-bg. */
 export const cssPrefix = 'ho';

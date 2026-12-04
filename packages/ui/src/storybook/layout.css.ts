@@ -37,3 +37,15 @@ export const iconCell = style({
 export const pad = style({ padding: vars.space['4'] });
 
 export const fieldWidth = style({ width: '280px' });
+
+export const sidebarFrame = style({ display: 'grid', width: '264px', minHeight: '760px' });
+
+export const wide = style({ width: 'min(1100px, 92vw)' });
+
+export const narrow = style({ width: '200px' });
+
+export const heading = style({
+  margin: `0 0 ${vars.space['4']}`,
+  fontFamily: vars.fontFamily.display,
+  fontSize: vars.fontSize['3xl'],
+});
