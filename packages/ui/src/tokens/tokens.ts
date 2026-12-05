@@ -152,7 +152,7 @@ export const glow: Record<ThemeName, GlowTokens> = {
     surface: {
       fill: lightSurfaceFill,
       shadow: lightShadow,
-      shadowHover: '0 8px 24px -10px rgba(214, 31, 105, 0.4)',
+      shadowHover: '0 7px 18px -10px rgba(214, 31, 105, 0.31)',
     },
     card: {
       fill:
@@ -204,7 +204,7 @@ export const glow: Record<ThemeName, GlowTokens> = {
     surface: {
       fill: darkSurfaceFill,
       shadow: 'none',
-      shadowHover: '0 8px 28px -10px rgba(255, 92, 168, 0.55)',
+      shadowHover: '0 7px 24px -10px rgba(255, 92, 168, 0.42)',
     },
     // Calendar card: white edge glow from the top left, pink from the top right, over a faint
     // white edge (the shared surface gradient puts the pink bottom right).
