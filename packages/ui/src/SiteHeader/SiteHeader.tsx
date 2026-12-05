@@ -1,5 +1,5 @@
 import { Button } from '../Button/Button';
-import { LogoMark } from '../icons/icons';
+import * as wordmarkStyles from '../recipes/wordmark.css';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import type { ThemeName } from '../tokens/tokens';
 import * as styles from './SiteHeader.css';
@@ -29,8 +29,9 @@ export function SiteHeader({
   return (
     <header className={[styles.header, className].filter(Boolean).join(' ')}>
       <a href={homeHref} className={styles.brand}>
-        <LogoMark />
-        <span className={styles.wordmark}>HeyOrca</span>
+        <span className={wordmarkStyles.wordmark}>
+          Hey<span className={wordmarkStyles.wordmarkAccent}>Orca</span>
+        </span>
       </a>
       <nav aria-label="Primary" className={styles.nav}>
         <ul className={styles.navList}>

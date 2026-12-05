@@ -83,11 +83,16 @@ const ui = (name: string, fg: ContrastPair['fg'], bg: ContrastPair['bg']): Contr
 });
 
 export const contrastPairs: ContrastPair[] = [
-  // Gradient "Orca" in the dashboard wordmark, on the solid top bar.
+  // Gradient "Orca" in the wordmark: on the dashboard's solid top bar and the landing page.
   text(
     'wordmark accent on chrome',
     (c) => c.wordmarkAccent,
     (c) => c.chrome,
+  ),
+  text(
+    'wordmark accent on page',
+    (c) => c.wordmarkAccent,
+    (c) => c.bg,
   ),
   // Body text on every base surface.
   text(

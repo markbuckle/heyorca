@@ -31,7 +31,7 @@ export type ColorTokens = {
   brandSoft: string; // pks
   brandText: string; // pkt
   warning: string; // the "Reconnect accounts" dot
-  /** "Orca" in the dashboard wordmark: a left-to-right pink gradient, text-clipped. */
+  /** "Orca" in the header wordmarks: a left-to-right pink gradient, text-clipped. */
   wordmarkAccent: string;
   action: { primary: { bg: string; fg: string; divider: string } }; // pkb, onpkb, pkdiv
   /** Form field edge: three gradient stops, strong enough for the 3:1 UI boundary rule. */
@@ -55,7 +55,7 @@ export const color: Record<ThemeName, ColorTokens> = {
     brandText: '#A3154F',
     warning: '#F59E0B',
     // Darker than the dark-theme stops so both ends keep 4.5:1 on white chrome.
-    wordmarkAccent: 'linear-gradient(90deg, #D6246A, #C2187F)',
+    wordmarkAccent: 'linear-gradient(90deg, #D8204A, #C41C86)',
     action: {
       primary: {
         bg: 'linear-gradient(170deg, #FF7AB8 0%, #F24D9C 100%)',
@@ -90,7 +90,7 @@ export const color: Record<ThemeName, ColorTokens> = {
     brandSoft: '#3A1426',
     brandText: '#FF8CC0',
     warning: '#F59E0B',
-    wordmarkAccent: 'linear-gradient(90deg, #FF3B78, #E83E9C)',
+    wordmarkAccent: 'linear-gradient(90deg, #FF3D5A, #E8409A)',
     action: {
       primary: {
         bg: '#FF5CA8',
@@ -318,8 +318,8 @@ export const fontSize = {
   md: '14px', // dashboard body
   lg: '15px', // landing body
   xl: '18px', // lede, preview heading
-  '2xl': '20px', // landing wordmark
-  wordmark: '26px', // dashboard wordmark
+  '2xl': '20px', // footer brand
+  wordmark: '26px', // landing and dashboard wordmark
   '3xl': '28px', // dashboard page title
   hero: 'clamp(40px, 6vw, 76px)',
 } as const;

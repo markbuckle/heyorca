@@ -12,10 +12,16 @@ describe('TopBar', () => {
     render(<TopBar onThemeChange={() => {}} accountInitial="M" />);
     expect(screen.getByRole('banner')).toHaveTextContent('HeyOrca');
     expect(screen.queryByRole('button', { name: 'Collapse sidebar' })).not.toBeInTheDocument();
-    for (const name of ['Reconnect accounts', 'Notifications', 'Account']) {
+    for (const name of ['Notifications', 'Account']) {
       expect(screen.getByRole('button', { name })).toBeInTheDocument();
     }
+    expect(screen.queryByRole('button', { name: 'Reconnect accounts' })).not.toBeInTheDocument();
     expect(screen.getByRole('radiogroup', { name: 'Theme' })).toBeInTheDocument();
+  });
+
+  it('shows the reconnect alert when asked', () => {
+    render(<TopBar onThemeChange={() => {}} accountInitial="M" reconnectAlert />);
+    expect(screen.getByRole('button', { name: 'Reconnect accounts' })).toBeInTheDocument();
   });
 
   it('shows the mode switch when given modes', () => {

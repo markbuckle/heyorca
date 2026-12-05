@@ -21,19 +21,11 @@ export const brand = style([
   {
     display: 'flex',
     alignItems: 'center',
-    gap: vars.space['2.5'],
     color: vars.color.text,
     textDecoration: 'none',
     borderRadius: vars.radius.md,
   },
 ]);
-
-export const wordmark = style({
-  fontFamily: vars.fontFamily.display,
-  fontSize: vars.fontSize['2xl'],
-  fontWeight: vars.fontWeight.semibold,
-  letterSpacing: vars.letterSpacing.tight,
-});
 
 /** The glow pill around the primary links. */
 export const nav = style([
