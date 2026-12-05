@@ -27,16 +27,19 @@ describe.each(themes)('WCAG AA contrast (%s theme)', (theme) => {
   const tokens = color[theme];
 
   it.each(contrastPairs.map((pair) => [pair.name, pair] as const))('%s', (_name, pair) => {
-    const fg = pair.fg(tokens);
-    const stops = colorStops(pair.bg(tokens));
-    expect(stops.length).toBeGreaterThan(0);
+    const fgStops = colorStops(pair.fg(tokens));
+    const bgStops = colorStops(pair.bg(tokens));
+    expect(fgStops.length).toBeGreaterThan(0);
+    expect(bgStops.length).toBeGreaterThan(0);
 
-    for (const bg of stops) {
-      const ratio = contrastRatio(fg, bg);
-      expect(
-        ratio,
-        `${fg} on ${bg} is ${ratio.toFixed(2)}:1, needs ${pair.min}:1`,
-      ).toBeGreaterThanOrEqual(pair.min);
+    for (const fg of fgStops) {
+      for (const bg of bgStops) {
+        const ratio = contrastRatio(fg, bg);
+        expect(
+          ratio,
+          `${fg} on ${bg} is ${ratio.toFixed(2)}:1, needs ${pair.min}:1`,
+        ).toBeGreaterThanOrEqual(pair.min);
+      }
     }
   });
 });

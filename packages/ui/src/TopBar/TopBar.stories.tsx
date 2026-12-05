@@ -8,6 +8,12 @@ const meta = {
   component: TopBar,
   args: {
     accountInitial: 'M',
+    modes: {
+      items: [
+        { href: '#dashboard', label: 'Dashboard', icon: 'dashboard', current: true },
+        { href: '#chat', label: 'Chat', icon: 'orca' },
+      ],
+    },
     // In the app this is setTheme(); here it only switches <html data-theme>.
     onThemeChange: (theme: ThemeName) => {
       document.documentElement.dataset.theme = theme;

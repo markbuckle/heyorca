@@ -10,6 +10,7 @@ const meta = {
   args: { label: 'Notifications', children: <Icon name="bell" /> },
   argTypes: {
     shape: { control: 'inline-radio', options: ['square', 'round'] },
+    size: { control: 'inline-radio', options: ['md', 'sm'] },
     tone: { control: 'inline-radio', options: ['default', 'brand'] },
   },
 } satisfies Meta<typeof IconButton>;
@@ -24,12 +25,19 @@ export const Account: Story = {
   args: { label: 'Account', shape: 'round', tone: 'brand', children: 'M' },
 };
 
+/** The sidebar's collapse button: round and 30px, centred on the sidebar edge. */
+export const Collapse: Story = {
+  args: {
+    label: 'Collapse sidebar',
+    shape: 'round',
+    size: 'sm',
+    children: <Icon name="chevronsLeft" size={16} />,
+  },
+};
+
 export const TopBarSet: Story = {
   render: () => (
     <div className={layout.row}>
-      <IconButton label="Collapse sidebar">
-        <Icon name="sidebar" />
-      </IconButton>
       <IconButton label="Previous month">
         <Icon name="chevronLeft" size={16} />
       </IconButton>

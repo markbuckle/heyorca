@@ -13,6 +13,7 @@ export type IconButtonProps = Omit<ComponentPropsWithRef<'button'>, 'aria-label'
 export function IconButton({
   label,
   shape,
+  size,
   tone,
   className,
   type,
@@ -25,7 +26,7 @@ export function IconButton({
       ref={ref}
       type={type ?? 'button'}
       aria-label={label}
-      className={[iconButton({ shape, tone }), className].filter(Boolean).join(' ')}
+      className={[iconButton({ shape, size, tone }), className].filter(Boolean).join(' ')}
       {...props}
     >
       {children}

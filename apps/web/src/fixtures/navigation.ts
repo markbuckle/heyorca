@@ -1,4 +1,4 @@
-import type { FooterColumn, FooterLink, SidebarLink, SiteLink } from '@heyorca/ui';
+import type { FooterColumn, FooterLink, ModeSwitchItem, SidebarLink, SiteLink } from '@heyorca/ui';
 
 /** Dashboard sections. Calendar has its own page; the rest render "Coming soon". */
 export const dashboardHome: SidebarLink = { href: '/app/home', label: 'Home', icon: 'home' };
@@ -14,8 +14,18 @@ export const dashboardLinks: SidebarLink[] = [
   { href: '/app/settings', label: 'Settings', icon: 'settings' },
 ];
 
+/** Top bar modes. Dashboard is every section above; Chat is Oscar AI (placeholder until built). */
+export const chatHref = '/app/chat';
+
+const chatMode: ModeSwitchItem = { href: chatHref, label: 'Chat', icon: 'orca' };
+
+export const dashboardModes: ModeSwitchItem[] = [
+  { href: '/app/calendar', label: 'Dashboard', icon: 'dashboard' },
+  chatMode,
+];
+
 /** Sections without a page yet, keyed by their URL segment. */
-export const comingSoonSections = [dashboardHome, ...dashboardLinks]
+export const comingSoonSections = [dashboardHome, ...dashboardLinks, chatMode]
   .filter((link) => link.href !== '/app/calendar')
   .map((link) => ({ slug: link.href.split('/').pop() ?? '', label: link.label }));
 

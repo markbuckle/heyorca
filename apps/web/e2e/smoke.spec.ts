@@ -3,7 +3,17 @@ import { expect, test } from '@playwright/test';
 
 const DISCLAIMER = 'Concept redesign by Mark Buckle. Not affiliated with or endorsed by HeyOrca.';
 
-const sections = ['Home', 'Inspo', 'Notes', 'Library', 'Reports', 'Listening', 'Inbox', 'Settings'];
+const sections = [
+  'Home',
+  'Inspo',
+  'Notes',
+  'Library',
+  'Reports',
+  'Listening',
+  'Inbox',
+  'Settings',
+  'Chat',
+];
 
 const routes = [
   { path: '/', heading: 'The social media tool your team and clients will actually love' },
@@ -32,6 +42,24 @@ test('the landing footer keeps the disclaimer exactly', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('contentinfo').getByText(DISCLAIMER, { exact: true })).toBeVisible();
 });
+
+// page.goto, not a click: Next's static export on Windows writes some prefetch files under the
+// wrong names, so client navigation there can render an empty page.
+for (const [path, current, other] of [
+  ['/app/calendar', 'Dashboard', 'Chat'],
+  ['/app/inspo', 'Dashboard', 'Chat'],
+  ['/app/chat', 'Chat', 'Dashboard'],
+] as const) {
+  test(`the mode switch marks ${current} on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const modes = page.getByRole('navigation', { name: 'Mode' });
+    await expect(modes.getByRole('link', { name: current })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    await expect(modes.getByRole('link', { name: other })).not.toHaveAttribute('aria-current');
+  });
+}
 
 test('the sidebar marks the current section and navigates', async ({ page }) => {
   await page.goto('/app/calendar');

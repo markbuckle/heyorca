@@ -1,6 +1,7 @@
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
-import { Icon, LogoMark } from '../icons/icons';
+import { Icon } from '../icons/icons';
+import { ModeSwitch, type ModeSwitchProps } from '../ModeSwitch/ModeSwitch';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import type { ThemeName } from '../tokens/tokens';
 import * as styles from './TopBar.css';
@@ -10,33 +11,28 @@ export type TopBarProps = {
   onThemeChange: (theme: ThemeName) => void;
   /** Initial shown on the account button. */
   accountInitial: string;
-  onToggleSidebar?: () => void;
+  /** Dashboard / Chat switch, shown after the wordmark. */
+  modes?: ModeSwitchProps;
   className?: string;
 };
 
 /**
- * Dashboard top bar: brand, sidebar toggle, account alerts, Oscar AI, theme toggle,
- * notifications and account. Actions other than the theme toggle are placeholders.
+ * Dashboard top bar: wordmark, Dashboard / Chat switch, account alerts, theme toggle, notifications
+ * and account. Actions other than the theme toggle are placeholders.
  */
-export function TopBar({ onThemeChange, accountInitial, onToggleSidebar, className }: TopBarProps) {
+export function TopBar({ onThemeChange, accountInitial, modes, className }: TopBarProps) {
   return (
     <header className={[styles.bar, className].filter(Boolean).join(' ')}>
       <div className={styles.brand}>
-        <LogoMark />
-        <span className={styles.wordmark}>HeyOrca</span>
-        {/* TODO: collapsed sidebar state is not designed yet. */}
-        <IconButton label="Collapse sidebar" className={styles.collapse} onClick={onToggleSidebar}>
-          <Icon name="sidebar" />
-        </IconButton>
+        <span className={styles.wordmark}>
+          Hey<span className={styles.wordmarkAccent}>Orca</span>
+        </span>
       </div>
+      {modes && <ModeSwitch {...modes} />}
       <div className={styles.actions}>
         <Button>
           <span aria-hidden="true" className={styles.warningDot} />
           Reconnect accounts
-        </Button>
-        <Button>
-          <Icon name="sparkle" size={16} className={styles.sparkle} />
-          Oscar AI
         </Button>
         <ThemeToggle onThemeChange={onThemeChange} track="sunken" />
         <IconButton label="Notifications">

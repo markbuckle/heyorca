@@ -30,6 +30,16 @@ export const iconShapes = {
       </>
     ),
   },
+  dashboard: {
+    shapes: (
+      <>
+        <rect x="3" y="3" width="8" height="10" rx="2" />
+        <rect x="13" y="3" width="8" height="6" rx="2" />
+        <rect x="13" y="11" width="8" height="10" rx="2" />
+        <rect x="3" y="15" width="8" height="6" rx="2" />
+      </>
+    ),
+  },
   bell: {
     shapes: (
       <>
@@ -60,6 +70,7 @@ export const iconShapes = {
   chevronDown: { shapes: p('M8 10l4 4 4-4') },
   chevronLeft: { shapes: p('M15 6l-6 6 6 6'), strokeWidth: 2 },
   chevronRight: { shapes: p('M9 6l6 6-6 6'), strokeWidth: 2 },
+  chevronsLeft: { shapes: p('M12 6l-6 6 6 6M18 6l-6 6 6 6'), strokeWidth: 2 },
   plus: { shapes: p('M12 5v14M5 12h14'), strokeWidth: 2.2 },
   filter: { shapes: p('M4 6h16M7 12h10M10 18h4') },
   selectDates: {
@@ -189,4 +200,12 @@ export function OrcaLightIcon(props: SvgBaseProps) {
 /** Theme toggle glyph for dark: black-and-white orca. */
 export function OrcaDarkIcon(props: SvgBaseProps) {
   return <Orca body={styles.orcaInkBody} {...props} />;
+}
+
+/**
+ * The theme toggle's orca with its body in currentColor (white markings stay white), for places
+ * that colour it by state, like the Chat mode. Set `orcaOutline` to outline the body.
+ */
+export function OrcaIcon(props: SvgBaseProps) {
+  return <Orca body={styles.orcaCurrentBody} {...props} />;
 }

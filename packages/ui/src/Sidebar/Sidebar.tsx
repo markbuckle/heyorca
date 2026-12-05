@@ -1,6 +1,7 @@
 import { type ElementType } from 'react';
 
-import type { IconName } from '../icons/icons';
+import { IconButton } from '../IconButton/IconButton';
+import { Icon, type IconName } from '../icons/icons';
 import { NavItem } from '../NavItem/NavItem';
 import { TrialCard, type TrialCardProps } from '../TrialCard/TrialCard';
 import {
@@ -22,6 +23,8 @@ export type SidebarProps = {
   trial: TrialCardProps;
   /** Link component, e.g. Next's `Link`. */
   linkComponent?: ElementType;
+  /** The round button on the sidebar's edge. TODO: the collapsed state is not designed yet. */
+  onToggleCollapse?: () => void;
   id?: string;
   className?: string;
 };
@@ -37,6 +40,7 @@ export function Sidebar({
   workspace,
   trial,
   linkComponent,
+  onToggleCollapse,
   id,
   className,
 }: SidebarProps) {
@@ -46,6 +50,15 @@ export function Sidebar({
       aria-label="Sidebar"
       className={[styles.sidebar, className].filter(Boolean).join(' ')}
     >
+      <IconButton
+        label="Collapse sidebar"
+        shape="round"
+        size="sm"
+        className={styles.collapse}
+        onClick={onToggleCollapse}
+      >
+        <Icon name="chevronsLeft" size={16} />
+      </IconButton>
       <NavItem
         {...home}
         current={isCurrent(home.href, currentPath)}

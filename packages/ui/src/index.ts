@@ -30,7 +30,9 @@ export { HolidayLabel } from './HolidayLabel/HolidayLabel';
 export type { IconButtonProps } from './IconButton/IconButton';
 export { IconButton } from './IconButton/IconButton';
 export type { IconName, IconProps } from './icons/icons';
-export { Icon, iconNames, LogoMark, OrcaDarkIcon, OrcaLightIcon } from './icons/icons';
+export { Icon, iconNames, LogoMark, OrcaDarkIcon, OrcaIcon, OrcaLightIcon } from './icons/icons';
+export type { ModeSwitchItem, ModeSwitchProps } from './ModeSwitch/ModeSwitch';
+export { ModeSwitch } from './ModeSwitch/ModeSwitch';
 export type { NavItemProps } from './NavItem/NavItem';
 export { NavItem } from './NavItem/NavItem';
 export type {

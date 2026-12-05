@@ -31,6 +31,8 @@ export type ColorTokens = {
   brandSoft: string; // pks
   brandText: string; // pkt
   warning: string; // the "Reconnect accounts" dot
+  /** "Orca" in the dashboard wordmark: a left-to-right pink gradient, text-clipped. */
+  wordmarkAccent: string;
   action: { primary: { bg: string; fg: string; divider: string } }; // pkb, onpkb, pkdiv
   /** Form field edge: three gradient stops, strong enough for the 3:1 UI boundary rule. */
   fieldEdge: { start: string; mid: string; end: string };
@@ -52,6 +54,8 @@ export const color: Record<ThemeName, ColorTokens> = {
     brandSoft: '#FCE7F0',
     brandText: '#A3154F',
     warning: '#F59E0B',
+    // Darker than the dark-theme stops so both ends keep 4.5:1 on white chrome.
+    wordmarkAccent: 'linear-gradient(90deg, #D6246A, #C2187F)',
     action: {
       primary: {
         bg: 'linear-gradient(170deg, #FF7AB8 0%, #F24D9C 100%)',
@@ -86,6 +90,7 @@ export const color: Record<ThemeName, ColorTokens> = {
     brandSoft: '#3A1426',
     brandText: '#FF8CC0',
     warning: '#F59E0B',
+    wordmarkAccent: 'linear-gradient(90deg, #FF3B78, #E83E9C)',
     action: {
       primary: {
         bg: '#FF5CA8',
@@ -201,7 +206,17 @@ export const glow: Record<ThemeName, GlowTokens> = {
       shadow: 'none',
       shadowHover: '0 8px 28px -10px rgba(255, 92, 168, 0.55)',
     },
-    card: { fill: darkSurfaceFill, shadow: 'none' },
+    // Calendar card: white edge glow from the top left, pink from the top right, over a faint
+    // white edge (the shared surface gradient puts the pink bottom right).
+    card: {
+      fill:
+        'radial-gradient(140% 120% at 0% 0%, rgba(255, 255, 255, 0.07), transparent 55%) padding-box, ' +
+        'linear-gradient(#1C1C1B, #1C1C1B) padding-box, ' +
+        'radial-gradient(60% 90% at 0% 0%, rgba(255, 255, 255, 0.3), transparent) border-box, ' +
+        'radial-gradient(60% 90% at 100% 0%, rgba(255, 92, 168, 0.3), transparent) border-box, ' +
+        'linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)) border-box',
+      shadow: 'none',
+    },
     sunken: { fill: darkSurfaceFill, shadow: 'none' },
     accent: { fill: darkSurfaceFill, shadow: 'none' },
     field: { fill: fieldFill('#1C1C1B', color.dark.fieldEdge), shadow: 'none' },
@@ -303,7 +318,8 @@ export const fontSize = {
   md: '14px', // dashboard body
   lg: '15px', // landing body
   xl: '18px', // lede, preview heading
-  '2xl': '20px', // wordmark
+  '2xl': '20px', // landing wordmark
+  wordmark: '26px', // dashboard wordmark
   '3xl': '28px', // dashboard page title
   hero: 'clamp(40px, 6vw, 76px)',
 } as const;

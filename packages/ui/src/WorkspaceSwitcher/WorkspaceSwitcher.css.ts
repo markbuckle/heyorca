@@ -8,12 +8,13 @@ export const caption = style({
   color: vars.color.textMuted,
 });
 
-/** Wireframe workspace button: a full-width `.btn`, 52px tall, left-aligned. */
+/** Workspace button: a full-width `.btn`, left-aligned, with 12px above and below the content. */
 export const trigger = style({
   width: '100%',
   minHeight: vars.space['13'],
   justifyContent: 'flex-start',
   paddingInline: vars.space['2.5'],
+  paddingBlock: vars.space['3'],
 });
 
 export const avatar = style({

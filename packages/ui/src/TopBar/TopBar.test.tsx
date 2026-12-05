@@ -11,16 +11,29 @@ describe('TopBar', () => {
   it('is the banner with named controls', () => {
     render(<TopBar onThemeChange={() => {}} accountInitial="M" />);
     expect(screen.getByRole('banner')).toHaveTextContent('HeyOrca');
-    for (const name of [
-      'Collapse sidebar',
-      'Reconnect accounts',
-      'Oscar AI',
-      'Notifications',
-      'Account',
-    ]) {
+    expect(screen.queryByRole('button', { name: 'Collapse sidebar' })).not.toBeInTheDocument();
+    for (const name of ['Reconnect accounts', 'Notifications', 'Account']) {
       expect(screen.getByRole('button', { name })).toBeInTheDocument();
     }
     expect(screen.getByRole('radiogroup', { name: 'Theme' })).toBeInTheDocument();
+  });
+
+  it('shows the mode switch when given modes', () => {
+    render(
+      <TopBar
+        onThemeChange={() => {}}
+        accountInitial="M"
+        modes={{
+          items: [
+            { href: '/app/calendar', label: 'Dashboard', icon: 'dashboard', current: true },
+            { href: '/app/chat', label: 'Chat', icon: 'orca' },
+          ],
+        }}
+      />,
+    );
+    const nav = screen.getByRole('navigation', { name: 'Mode' });
+    expect(nav).toHaveTextContent('DashboardChat');
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page');
   });
 
   it('passes theme changes to onThemeChange', async () => {
@@ -28,14 +41,5 @@ describe('TopBar', () => {
     render(<TopBar onThemeChange={onThemeChange} accountInitial="M" />);
     await userEvent.click(screen.getByRole('radio', { name: 'Dark theme' }));
     expect(onThemeChange).toHaveBeenCalledWith('dark');
-  });
-
-  it('calls onToggleSidebar', async () => {
-    const onToggleSidebar = vi.fn();
-    render(
-      <TopBar onThemeChange={() => {}} accountInitial="M" onToggleSidebar={onToggleSidebar} />,
-    );
-    await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
-    expect(onToggleSidebar).toHaveBeenCalledOnce();
   });
 });

@@ -62,6 +62,7 @@ export const AA_UI = 3;
 export type ContrastPair = {
   /** Where the pair appears. */
   name: string;
+  /** Foreground; a gradient (e.g. gradient text) is checked at every stop. */
   fg: (c: ColorTokens) => string;
   /** Background; a gradient is checked at every stop. */
   bg: (c: ColorTokens) => string;
@@ -82,6 +83,12 @@ const ui = (name: string, fg: ContrastPair['fg'], bg: ContrastPair['bg']): Contr
 });
 
 export const contrastPairs: ContrastPair[] = [
+  // Gradient "Orca" in the dashboard wordmark, on the solid top bar.
+  text(
+    'wordmark accent on chrome',
+    (c) => c.wordmarkAccent,
+    (c) => c.chrome,
+  ),
   // Body text on every base surface.
   text(
     'text on page',

@@ -32,6 +32,11 @@ export const iconButton = recipe({
       square: { borderRadius: vars.radius.lg },
       round: { borderRadius: vars.radius.pill },
     },
+    size: {
+      md: {},
+      /** 30px: the collapse button on the sidebar edge. */
+      sm: { width: vars.space['7.5'], height: vars.space['7.5'] },
+    },
     tone: {
       default: {},
       brand: {
@@ -41,7 +46,7 @@ export const iconButton = recipe({
       },
     },
   },
-  defaultVariants: { shape: 'square', tone: 'default' },
+  defaultVariants: { shape: 'square', size: 'md', tone: 'default' },
 });
 
 export type IconButtonVariants = NonNullable<RecipeVariants<typeof iconButton>>;
