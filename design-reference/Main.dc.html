@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HeyOrca Calendar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ho{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:14px}
+.ho button{font:inherit;color:inherit;cursor:pointer}
+.ho :focus-visible{outline:2px solid var(--pk);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);white-space:nowrap}
+.btn:hover{background:var(--sf2)}
+.ibtn{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--bd);background:var(--sf)}
+.nav{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 10px;border-radius:10px;border:0;background:transparent;text-align:left;color:var(--mu)}
+.nav:hover{background:var(--sf2);color:var(--tx)}
+.nav.on{background:var(--pks);color:var(--pkt);font-weight:600}
+.pro{font-size:10px;font-weight:600;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:var(--sf2);color:var(--mu);margin-left:auto}
+.seg{border:0;background:transparent;padding:0 14px;min-height:30px;border-radius:8px;color:var(--mu)}
+.seg.on{background:var(--sf);color:var(--tx);font-weight:600;box-shadow:0 0 0 1px var(--bd)}
+.cell{min-height:128px;padding:8px;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);display:flex;flex-direction:column;gap:4px;box-sizing:border-box;min-width:0}
+.cell.out .num{color:var(--mu);opacity:.6}
+.cell.today{background:var(--today)}
+.num{font-size:13px;font-weight:500;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;align-self:flex-end}
+.cell.today .num{background:var(--pk);color:var(--onpk);font-weight:600}
+.ev{display:flex;align-items:center;gap:6px;width:100%;padding:5px 7px;border-radius:8px;border:0;font-size:12px;text-align:left;min-width:0}
+.ev span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ev.sc{background:var(--scb);color:var(--sct)}.ev.aw{background:var(--awb);color:var(--awt)}.ev.ap{background:var(--apb);color:var(--apt)}.ev.rv{background:var(--rvb);color:var(--rvt)}.ev.dr{background:var(--drb);color:var(--drt)}
+.net{font-size:10px;font-weight:600;padding:1px 4px;border-radius:4px;background:var(--sf);color:var(--tx);flex:none}
+.hol{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px;padding:2px 2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.orca{display:inline-flex;align-items:center;justify-content:center;width:40px;height:30px;border-radius:8px;border:0;background:transparent}
+.orca.on{background:var(--sf);box-shadow:0 0 0 1px var(--bd)}
+.card{border:1px solid var(--bd);background:var(--sf)}.soft{background:var(--sf2)}
+.dk{background:radial-gradient(900px 520px at 18% -12%,rgba(255,92,168,.10),transparent 60%),radial-gradient(800px 480px at 100% -10%,rgba(255,255,255,.05),transparent 60%),#0B0D10}
+.dk .gl,.dk .btn,.dk .ibtn,.dk .orca.on{border:1px solid transparent;box-shadow:none;background:radial-gradient(140% 120% at 0% 0%,rgba(255,255,255,.07),transparent 55%) padding-box,linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.05) 45%,rgba(255,92,168,.30)) border-box}
+.dk .btn:hover,.dk .ibtn:hover{box-shadow:0 8px 28px -10px rgba(255,92,168,.55)}
+.dk .pri{box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 8px 30px -8px rgba(255,92,168,.65)}
+.dk .cell{border-color:rgba(255,255,255,.06)}.dk .cell.today{box-shadow:inset 0 0 0 1px rgba(255,92,168,.45);background:radial-gradient(120% 90% at 0% 0%,rgba(255,92,168,.16),transparent 70%)}
+.dk .cell.today .num{box-shadow:0 0 18px rgba(255,92,168,.6)}.dk .nav.on{box-shadow:inset 0 0 0 1px rgba(255,92,168,.3)}
+.lt{background:radial-gradient(1200px 700px at 85% -15%,rgba(214,31,105,.14),transparent 62%),radial-gradient(900px 560px at 0% -10%,rgba(124,108,255,.08),transparent 60%),radial-gradient(1000px 600px at 5% 110%,rgba(214,31,105,.08),transparent 60%),#FAFAF9}
+.lt .card.gl{background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(150deg,rgba(11,13,16,.14),rgba(11,13,16,.06)) border-box}
+.lt .gl,.lt .btn,.lt .ibtn,.lt .orca.on{border:1px solid transparent;box-shadow:0 1px 2px rgba(11,13,16,.04),0 6px 20px -10px rgba(11,13,16,.12);background:radial-gradient(140% 120% at 0% 0%,rgba(214,31,105,.035),transparent 55%) padding-box,linear-gradient(180deg,#FFFFFF,#FCFCFB) padding-box,linear-gradient(150deg,rgba(11,13,16,.16),rgba(11,13,16,.05) 45%,rgba(214,31,105,.32)) border-box}
+.lt .soft.gl{box-shadow:none;background:linear-gradient(var(--sf2),var(--sf2)) padding-box,linear-gradient(150deg,rgba(11,13,16,.12),rgba(11,13,16,.04) 45%,rgba(214,31,105,.25)) border-box}
+.lt aside .soft.gl{background:radial-gradient(140% 120% at 0% 0%,rgba(214,31,105,.08),transparent 60%) padding-box,linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(150deg,rgba(11,13,16,.14),rgba(11,13,16,.04) 45%,rgba(214,31,105,.35)) border-box}
+.lt .btn:hover,.lt .ibtn:hover{box-shadow:0 8px 24px -10px rgba(214,31,105,.4)}
+.lt .pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(214,31,105,.18),0 8px 24px -8px rgba(242,77,156,.6)}
+.lt .pri:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(214,31,105,.22),0 10px 28px -8px rgba(242,77,156,.75)}
+.lt .cell.today{box-shadow:inset 0 0 0 1px rgba(214,31,105,.3);background:radial-gradient(120% 90% at 0% 0%,rgba(214,31,105,.09),transparent 70%)}
+.lt .cell.today .num{box-shadow:0 4px 14px -2px rgba(214,31,105,.55)}.lt .nav.on{box-shadow:inset 0 0 0 1px rgba(214,31,105,.18)}
+</style>
+</helmet>
+<div class="ho {{themeCls}}" style="{{rootStyle}}">
+  <header style="display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1px solid var(--bd); background: var(--chrome); flex-wrap: wrap">
+    <div style="display: flex; align-items: center; gap: 10px; flex: 1 1 auto">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="var(--pk)"></circle><path d="M5 19c0-5 6-8 12-7l3-4 1 5c4 1 6 3 8 5-3 1-4 2-5 3l3 3-5-2c-5 2-12 2-17-3z" fill="var(--onpk)"></path><circle cx="23" cy="15" r="1.2" fill="var(--pk)"></circle></svg>
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.01em">HeyOrca</span>
+      <button class="ibtn" aria-label="Collapse sidebar" style="margin-left: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg></button>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+      <button class="btn"><span style="width: 8px; height: 8px; border-radius: 99px; background: #F59E0B" aria-hidden="true"></span>Reconnect accounts</button>
+      <button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--pk)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>Oscar AI</button>
+      <div role="group" aria-label="Theme" class="soft gl" style="display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px">
+        <button class="orca {{lightCls}}" aria-label="Light theme" aria-pressed="{{lightPressed}}" onClick="{{setLight}}"><svg width="30" height="20" viewBox="0 0 32 20" aria-hidden="true"><path d="M1 12C1 6 9 3 17 4l3-4 1 5c5 1 8 4 10 6-4 1-5 3-7 4l4 3-6-2C16 18 5 18 1 12z" fill="#D61F69"></path><ellipse cx="22.5" cy="8.5" rx="2.2" ry="1.2" fill="#FFFFFF"></ellipse><path d="M4 13c6 3 13 3 18 2-6-1-12-1-18-2z" fill="#FFFFFF"></path></svg></button>
+        <button class="orca {{darkCls}}" aria-label="Dark theme" aria-pressed="{{darkPressed}}" onClick="{{setDark}}"><svg width="30" height="20" viewBox="0 0 32 20" aria-hidden="true"><path d="M1 12C1 6 9 3 17 4l3-4 1 5c5 1 8 4 10 6-4 1-5 3-7 4l4 3-6-2C16 18 5 18 1 12z" fill="#0B0D10" stroke="#FAFAF9" stroke-width="0.6"></path><ellipse cx="22.5" cy="8.5" rx="2.2" ry="1.2" fill="#FFFFFF"></ellipse><path d="M4 13c6 3 13 3 18 2-6-1-12-1-18-2z" fill="#FFFFFF"></path></svg></button>
+      </div>
+      <button class="ibtn" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"></path><path d="M10 21h4"></path></svg></button>
+      <button class="ibtn" aria-label="Account" style="border-radius: 999px; background: var(--pks); color: var(--pkt); font-weight: 600">M</button>
+    </div>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch">
+    <aside style="flex: 1 1 248px; max-width: 280px; padding: 16px 12px; border-right: 1px solid var(--bd); background: var(--chrome); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+      <button class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path></svg>Home</button>
+      <div>
+        <div style="font-size: 12px; color: var(--mu); padding: 0 10px 6px">Workspace</div>
+        <button class="btn" style="width: 100%; min-height: 52px; justify-content: flex-start; padding: 0 10px">
+          <span style="width: 32px; height: 32px; border-radius: 8px; background: var(--tx); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-weight: 600">M</span>
+          <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25"><span style="font-weight: 600">MarkMade</span><span style="font-size: 12px; color: var(--mu)">Free plan</span></span>
+          <svg style="margin-left: auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 10l4 4 4-4"></path></svg>
+        </button>
+      </div>
+      <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px">
+        <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+          <button class="nav {{n.cls}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg>{{n.label}}<sc-if value="{{n.pro}}" hint-placeholder-val="{{false}}"><span class="pro">PRO</span></sc-if></button>
+        </sc-for>
+      </nav>
+      <div class="soft gl" style="margin-top: auto; padding: 14px; border-radius: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 13px; font-weight: 600">Your trial ends in 14 days</div>
+        <div style="font-size: 12px; color: var(--mu); line-height: 1.45">Unlock reports, listening and inbox on Pro.</div>
+        <button class="btn pri" style="justify-content: center; background: var(--pkb); color: var(--onpkb); border-color: transparent; font-weight: 600">Upgrade</button>
+        <button class="btn" style="justify-content: center">Book a tour</button>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 20px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-right: 8px">December 2026</h1>
+        <div style="display: flex; gap: 6px">
+          <button class="ibtn" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+          <button class="btn">Today</button>
+          <button class="ibtn" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+        </div>
+        <div role="group" aria-label="Calendar view" class="soft gl" style="display: inline-flex; padding: 3px; border-radius: 10px">
+          <sc-for list="{{views}}" as="v" hint-placeholder-count="3"><button class="seg {{v.cls}}" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for>
+        </div>
+        <div style="flex: 1 1 auto"></div>
+        <button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filter</button>
+        <button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Select dates</button>
+        <button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"></path></svg>Share</button>
+        <div style="display: inline-flex">
+          <button class="btn pri" style="background: var(--pkb); color: var(--onpkb); border-color: transparent; font-weight: 600; border-radius: 10px 0 0 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Create post</button>
+          <button class="btn pri" aria-label="More create options" style="background: var(--pkb); color: var(--onpkb); border-color: transparent; border-left-color: var(--pkdiv); border-radius: 0 10px 10px 0; padding: 0 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 10l4 4 4-4"></path></svg></button>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+        <span style="font-size: 12px; color: var(--mu); margin-right: 4px">This month</span>
+        <sc-for list="{{legend}}" as="l" hint-placeholder-count="5">
+          <span class="ev {{l.cls}}" style="width: auto; padding: 4px 10px; border-radius: 999px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{l.icon}}"></path></svg>{{l.label}} · {{l.count}}</span>
+        </sc-for>
+      </div>
+
+      <div class="card gl" style="border-radius: 16px; overflow-x: auto">
+        <div style="min-width: 760px">
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--bd)">
+            <sc-for list="{{dow}}" as="w" hint-placeholder-count="7"><div style="padding: 10px 12px; font-size: 12px; font-weight: 600; color: var(--mu); letter-spacing: .02em">{{w}}</div></sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+            <sc-for list="{{days}}" as="d" hint-placeholder-count="35">
+              <div class="cell {{d.cls}}">
+                <span class="num">{{d.n}}</span>
+                <sc-for list="{{d.hols}}" as="h"><div class="hol"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"></path></svg>{{h}}</div></sc-for>
+                <sc-for list="{{d.posts}}" as="p">
+                  <button class="ev {{p.cls}}" aria-label="{{p.aria}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{p.icon}}"></path></svg><span class="net">{{p.net}}</span><span class="t">{{p.time}} {{p.title}}</span></button>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startTheme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var T = {
+      light: {bg:'#FAFAF9',sf:'#FFFFFF',sf2:'#F3F3F1',bd:'#E7E6E3',tx:'#0B0D10',mu:'#6B6B66',chrome:'#FFFFFF',pk:'#D61F69',pkb:'linear-gradient(170deg,#FF7AB8 0%,#F24D9C 100%)',onpkb:'#0B0D10',pkdiv:'rgba(11,13,16,.25)',pks:'#FCE7F0',pkt:'#A3154F',onpk:'#FFFFFF',today:'#FDF4F8',scb:'#E0ECFF',sct:'#1E40AF',awb:'#FEF3C7',awt:'#854D0E',apb:'#E3F5E9',apt:'#166534',rvb:'#FDE8E1',rvt:'#9A3412',drb:'#EFEFEC',drt:'#4A4A46'},
+      dark: {bg:'#0B0D10',sf:'#1C1C1B',sf2:'#262625',bd:'#30302E',tx:'#FAFAF9',mu:'#A3A39E',chrome:'rgba(18,19,21,.55)',pk:'#FF5CA8',pkb:'#FF5CA8',onpkb:'#0B0D10',pkdiv:'rgba(11,13,16,.35)',pks:'#3A1426',pkt:'#FF8CC0',onpk:'#0B0D10',today:'#241520',scb:'#102341',sct:'#8DB6FF',awb:'#3A2C0B',awt:'#F5C451',apb:'#12301F',apt:'#7EE2A8',rvb:'#3B1A10',rvt:'#FF9B7A',drb:'#2A2A28',drt:'#C9C9C4'}
+    };
+    var theme = this.state.theme || this.props.startTheme || 'light';
+    var t = T[theme];
+    var rootStyle = Object.keys(t).map(function (k) { return '--' + k + ':' + t[k]; }).join(';');
+    var self = this;
+    var S = {
+      sc: {label:'Scheduled', icon:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0'},
+      aw: {label:'Awaiting approval', icon:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9'},
+      ap: {label:'Approved', icon:'M5 12l5 5L20 7'},
+      rv: {label:'Needs revision', icon:'M4 20h4L19 9l-4-4L4 16v4'},
+      dr: {label:'Draft', icon:'M14 3H6v18h12V7zM14 3v4h4'}
+    };
+    var NET = {IG:'Instagram', IN:'LinkedIn', FB:'Facebook', PI:'Pinterest', GB:'Google Business Profile', YT:'YouTube'};
+    var posts = {
+      '11-3': [['12:00p','IG','Holiday hours are here','sc']],
+      '11-4': [['9:30a','IN','2026 year in review','aw']],
+      '11-8': [['11:00a','FB','Gift guide: 10 local makers','rv']],
+      '11-10': [['2:00p','IG','Behind the scenes: packing day','ap']],
+      '11-15': [['10:00a','PI','Winter tablescape ideas','dr']],
+      '11-17': [['1:00p','GB','Extended hours this week','sc'],['4:00p','IG','Last call for shipping','aw']],
+      '11-21': [['6:00p','YT','Holiday recap reel','aw']],
+      '11-30': [['10:00a','IN','Thank you, 2026','dr']]
+    };
+    var hols = {'11-11':['Statute of Westminster Day'],'11-24':['Christmas Eve'],'11-25':['Christmas Day'],'11-26':['Boxing Day'],'11-28':['Boxing Day (observed)'],'11-31':['New Year’s Eve'],'0-1':['New Year’s Day']};
+    var counts = {sc:0, aw:0, ap:0, rv:0, dr:0};
+    var days = [];
+    var d = new Date(2026, 10, 29);
+    for (var i = 0; i < 35; i++) {
+      var key = d.getMonth() + '-' + d.getDate();
+      var inMonth = d.getMonth() === 11;
+      var isToday = inMonth && d.getDate() === 3;
+      var ps = (posts[key] || []).map(function (p) {
+        counts[p[3]]++;
+        return {time:p[0], net:p[1], title:p[2], cls:p[3], icon:S[p[3]].icon, aria: S[p[3]].label + ': ' + p[2] + ', ' + NET[p[1]] + ' at ' + p[0]};
+      });
+      days.push({n:d.getDate(), cls:(inMonth ? '' : 'out') + (isToday ? ' today' : ''), posts:ps, hols:hols[key] || []});
+      d.setDate(d.getDate() + 1);
+    }
+    var legend = ['sc','aw','rv','ap','dr'].map(function (k) { return {cls:k, label:S[k].label, icon:S[k].icon, count:counts[k]}; });
+    var view = this.state.view || 'Month';
+    var views = ['Month','Week','Day','Grid'].map(function (v) {
+      return {label:v, cls: v === view ? 'on' : '', pressed: v === view ? 'true' : 'false', pick: function () { self.setState({view: v}); }};
+    });
+    var nav = [
+      {label:'Calendar', icon:'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4', cls:'on'},
+      {label:'Inspo', icon:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z'},
+      {label:'Notes', icon:'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h4'},
+      {label:'Library', icon:'M4 5h5v15H4zM10 5h5v15h-5zM16 6l4 1-3 13-4-1z'},
+      {label:'Reports', icon:'M4 20h16M7 16v-5M12 16V7M17 16v-8', pro:true},
+      {label:'Listening', icon:'M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12', pro:true},
+      {label:'Inbox', icon:'M4 5h16v11H9l-5 4z', pro:true},
+      {label:'Settings', icon:'M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2'}
+    ].map(function (n) { return {label:n.label, icon:n.icon, cls:n.cls || '', pro:!!n.pro}; });
+    return {
+      rootStyle: rootStyle, themeCls: theme === 'dark' ? 'dk' : 'lt',
+      lightCls: theme === 'light' ? 'on' : '', darkCls: theme === 'dark' ? 'on' : '',
+      lightPressed: theme === 'light' ? 'true' : 'false', darkPressed: theme === 'dark' ? 'true' : 'false',
+      setLight: function () { self.setState({theme:'light'}); },
+      setDark: function () { self.setState({theme:'dark'}); },
+      views: views, nav: nav, legend: legend, days: days,
+      dow: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+    };
+  }
+}
+</script>
+</body>
+</html>

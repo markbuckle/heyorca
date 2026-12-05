@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HeyOrca landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.lp{font-family:Inter,system-ui,sans-serif;color:var(--tx);min-height:100vh;font-size:15px}
+.lp button,.lp input{font:inherit;color:inherit}.lp button{cursor:pointer}.lp a{color:inherit;text-decoration:none}.lp a:hover{color:var(--pkt)}
+.lp :focus-visible{outline:2px solid var(--pk);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);white-space:nowrap;font-weight:500}
+.pri{background:var(--pkb);color:var(--onpkb);border-color:transparent;font-weight:600}
+.orca{display:inline-flex;align-items:center;justify-content:center;width:40px;height:30px;border-radius:8px;border:0;background:transparent}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;font-size:12px}
+.lt{background:radial-gradient(1200px 700px at 85% -10%,rgba(214,31,105,.14),transparent 62%),radial-gradient(900px 560px at 0% -5%,rgba(124,108,255,.08),transparent 60%),radial-gradient(1000px 600px at 5% 75%,rgba(214,31,105,.07),transparent 60%),#FAFAF9}
+.dk{background:radial-gradient(1100px 620px at 85% -10%,rgba(255,92,168,.14),transparent 62%),radial-gradient(900px 520px at 0% -5%,rgba(255,255,255,.05),transparent 60%),#0B0D10}
+.lt .gl,.lt .btn:not(.pri),.lt .orca.on{border:1px solid transparent;box-shadow:0 1px 2px rgba(11,13,16,.04),0 6px 20px -10px rgba(11,13,16,.12);background:linear-gradient(180deg,#FFFFFF,#FCFCFB) padding-box,linear-gradient(150deg,rgba(11,13,16,.16),rgba(11,13,16,.05) 45%,rgba(214,31,105,.32)) border-box}
+.dk .gl,.dk .btn:not(.pri),.dk .orca.on{border:1px solid transparent;background:radial-gradient(140% 120% at 0% 0%,rgba(255,255,255,.07),transparent 55%) padding-box,linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.05) 45%,rgba(255,92,168,.30)) border-box}
+.lt .pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(214,31,105,.18),0 8px 24px -8px rgba(242,77,156,.6)}
+.dk .pri{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 8px 30px -8px rgba(255,92,168,.65)}
+.lt .hero-card{box-shadow:0 40px 80px -40px rgba(214,31,105,.35),0 2px 6px rgba(11,13,16,.05)}.dk .hero-card{box-shadow:0 40px 100px -40px rgba(255,92,168,.45)}
+.sc{background:var(--scb);color:var(--sct)}.aw{background:var(--awb);color:var(--awt)}.ap{background:var(--apb);color:var(--apt)}.rv{background:var(--rvb);color:var(--rvt)}
+</style>
+</helmet>
+<div class="lp {{themeCls}}" style="{{rootStyle}}">
+  <header style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="var(--pk)"></circle><path d="M5 19c0-5 6-8 12-7l3-4 1 5c4 1 6 3 8 5-3 1-4 2-5 3l3 3-5-2c-5 2-12 2-17-3z" fill="var(--onpk)"></path><circle cx="23" cy="15" r="1.2" fill="var(--pk)"></circle></svg>
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 600; letter-spacing: -0.01em">HeyOrca</span>
+    </a>
+    <nav aria-label="Primary" class="gl" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; margin: 0 auto; flex-wrap: wrap">
+      <a href="#features" style="padding: 8px 14px; border-radius: 8px">Features</a>
+      <a href="#agencies" style="padding: 8px 14px; border-radius: 8px">For agencies</a>
+      <a href="#pricing" style="padding: 8px 14px; border-radius: 8px">Pricing</a>
+      <a href="#resources" style="padding: 8px 14px; border-radius: 8px">Resources</a>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div role="group" aria-label="Theme" class="gl" style="display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px">
+        <button class="orca {{lightCls}}" aria-label="Light theme" aria-pressed="{{lightPressed}}" onClick="{{setLight}}"><svg width="30" height="20" viewBox="0 0 32 20" aria-hidden="true"><path d="M1 12C1 6 9 3 17 4l3-4 1 5c5 1 8 4 10 6-4 1-5 3-7 4l4 3-6-2C16 18 5 18 1 12z" fill="#D61F69"></path><ellipse cx="22.5" cy="8.5" rx="2.2" ry="1.2" fill="#FFFFFF"></ellipse><path d="M4 13c6 3 13 3 18 2-6-1-12-1-18-2z" fill="#FFFFFF"></path></svg></button>
+        <button class="orca {{darkCls}}" aria-label="Dark theme" aria-pressed="{{darkPressed}}" onClick="{{setDark}}"><svg width="30" height="20" viewBox="0 0 32 20" aria-hidden="true"><path d="M1 12C1 6 9 3 17 4l3-4 1 5c5 1 8 4 10 6-4 1-5 3-7 4l4 3-6-2C16 18 5 18 1 12z" fill="#0B0D10" stroke="#FAFAF9" stroke-width="0.6"></path><ellipse cx="22.5" cy="8.5" rx="2.2" ry="1.2" fill="#FFFFFF"></ellipse><path d="M4 13c6 3 13 3 18 2-6-1-12-1-18-2z" fill="#FFFFFF"></path></svg></button>
+      </div>
+      <a href="#login" class="btn">Log in</a>
+      <a href="#trial" class="btn pri">Start free trial</a>
+    </div>
+  </header>
+
+  <section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+    <a href="#trends" class="gl" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; font-size: 13px">
+      <span style="padding: 3px 10px; border-radius: 999px; background: var(--pks); color: var(--pkt); font-weight: 600">New</span>
+      Discover this week’s social trends
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; max-width: 900px; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 6vw, 76px); line-height: 1.02; font-weight: 600; letter-spacing: -0.035em">The social media tool your team and clients will <em style="color: var(--pkt); font-style: italic">actually</em> love</h1>
+    <p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.55; color: var(--mu)">Plan, approve and publish in one place, then reply to every comment from the same inbox. Clients approve posts without logging in.</p>
+    <form style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px">
+      <label for="email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Work email</label>
+      <input id="email" type="email" placeholder="you@agency.com" class="gl" style="min-height: 44px; width: 280px; padding: 0 16px; border-radius: 12px; box-sizing: border-box">
+      <button type="button" class="btn pri">Start free trial</button>
+      <button type="button" class="btn">Book a tour</button>
+    </form>
+    <p style="margin: 0; font-size: 13px; color: var(--mu)">No credit card required · Unlimited users on every paid plan</p>
+
+    <div class="gl hero-card" style="position: relative; width: 100%; max-width: 1040px; margin-top: 40px; border-radius: 20px; padding: 16px; box-sizing: border-box; text-align: left">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 4px 6px 14px">
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 600">Week of December 7</span>
+        <span style="margin-left: auto; font-size: 12px; color: var(--mu)">MarkMade workspace</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; overflow: hidden">
+        <sc-for list="{{week}}" as="d" hint-placeholder-count="5">
+          <div style="min-height: 240px; border-radius: 12px; background: var(--sf2); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+            <div style="font-size: 12px; color: var(--mu); font-weight: 600">{{d.label}}</div>
+            <sc-for list="{{d.posts}}" as="p"><div class="chip {{p.cls}}"><span style="font-weight: 600">{{p.net}}</span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{p.title}}</span></div></sc-for>
+          </div>
+        </sc-for>
+      </div>
+      <div class="gl" style="position: absolute; right: -24px; bottom: -36px; width: 300px; padding: 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mu)"><span style="width: 8px; height: 8px; border-radius: 99px; background: var(--apt)" aria-hidden="true"></span>Client feedback · just now</div>
+        <div style="font-weight: 600">“Love this one, ship it!”</div>
+        <div style="font-size: 13px; color: var(--mu)">Holiday hours are here · Instagram</div>
+        <div class="chip ap" style="align-self: flex-start"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Approved without logging in</div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid var(--bd); background: var(--chrome)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-wrap: wrap; gap: 40px">
+      <div style="flex: 2 1 260px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 600">HeyOrca</span>
+        <p style="margin: 0; color: var(--mu); line-height: 1.55; max-width: 300px">Making marketing human by helping teams build authentic communities.</p>
+      </div>
+      <sc-for list="{{cols}}" as="c" hint-placeholder-count="3">
+        <div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-size: 13px; font-weight: 600">{{c.title}}</div>
+          <sc-for list="{{c.links}}" as="l"><a href="#footer" style="color: var(--mu); font-size: 14px">{{l}}</a></sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid var(--bd); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: var(--mu)">
+      <span>Concept redesign by Mark Buckle. Not affiliated with or endorsed by HeyOrca.</span>
+      <span>Privacy · Terms · Accessibility</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startTheme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var T = {
+      light: {tx:'#0B0D10',mu:'#6B6B66',sf:'#FFFFFF',sf2:'#F3F3F1',bd:'#E7E6E3',chrome:'#FFFFFF',pk:'#D61F69',pkb:'linear-gradient(170deg,#FF7AB8 0%,#F24D9C 100%)',onpkb:'#0B0D10',onpk:'#FFFFFF',pks:'#FCE7F0',pkt:'#A3154F',scb:'#E0ECFF',sct:'#1E40AF',awb:'#FEF3C7',awt:'#854D0E',apb:'#E3F5E9',apt:'#166534',rvb:'#FDE8E1',rvt:'#9A3412'},
+      dark: {tx:'#FAFAF9',mu:'#A3A39E',sf:'#1C1C1B',sf2:'#262625',bd:'#30302E',chrome:'#121315',pk:'#FF5CA8',pkb:'#FF5CA8',onpkb:'#0B0D10',onpk:'#0B0D10',pks:'#3A1426',pkt:'#FF8CC0',scb:'#102341',sct:'#8DB6FF',awb:'#3A2C0B',awt:'#F5C451',apb:'#12301F',apt:'#7EE2A8',rvb:'#3B1A10',rvt:'#FF9B7A'}
+    };
+    var self = this;
+    var theme = this.state.theme || this.props.startTheme || 'light';
+    var t = T[theme];
+    return {
+      rootStyle: Object.keys(t).map(function (k) { return '--' + k + ':' + t[k]; }).join(';'),
+      themeCls: theme === 'dark' ? 'dk' : 'lt',
+      lightCls: theme === 'light' ? 'on' : '', darkCls: theme === 'dark' ? 'on' : '',
+      lightPressed: theme === 'light' ? 'true' : 'false', darkPressed: theme === 'dark' ? 'true' : 'false',
+      setLight: function () { self.setState({theme:'light'}); },
+      setDark: function () { self.setState({theme:'dark'}); },
+      week: [
+        {label:'Mon 7', posts:[{net:'IG', title:'Holiday hours are here', cls:'ap'},{net:'IN', title:'Team spotlight', cls:'sc'}]},
+        {label:'Tue 8', posts:[{net:'FB', title:'Gift guide: local makers', cls:'rv'}]},
+        {label:'Wed 9', posts:[{net:'TT', title:'Packing day, sped up', cls:'aw'},{net:'PI', title:'Winter tablescapes', cls:'sc'}]},
+        {label:'Thu 10', posts:[{net:'IG', title:'Behind the scenes', cls:'ap'}]},
+        {label:'Fri 11', posts:[{net:'YT', title:'Holiday recap reel', cls:'aw'},{net:'GB', title:'Extended hours', cls:'sc'}]}
+      ],
+      cols: [
+        {title:'Product', links:['Scheduling','Approvals','Inbox','Reports','Listening']},
+        {title:'Resources', links:['Blog','Help centre','Webinars','Social trends']},
+        {title:'Company', links:['About','Careers','Customer care','Contact']}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

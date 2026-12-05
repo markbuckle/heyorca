@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter @heyorca/web dev",
+    "start": "pnpm --filter @heyorca/web dev",
     "build": "pnpm --filter @heyorca/web build",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",

@@ -1,19 +1,19 @@
 import { createGlobalTheme, createGlobalThemeContract } from '@vanilla-extract/css';
 
-import { color, cssPrefix, staticTokens, toKebab } from './tokens';
+import { cssPrefix, staticTokens, themeTokens, toKebab } from './tokens';
 
 const varName = (_value: string | null, path: string[]) =>
   `${cssPrefix}-${path.map(toKebab).join('-')}`;
 
-/** Theme-dependent colour contract: --ho-color-* (--ho-color-bg, ...). */
-const colorVars = createGlobalThemeContract({ color: color.light }, varName);
+/** Theme-dependent contract: --ho-color-* and --ho-glow-*. */
+const themeVars = createGlobalThemeContract(themeTokens.light, varName);
 
 /** Theme-independent contract: --ho-radius-*, --ho-space-*, --ho-font-size-*, ... */
 const staticVars = createGlobalThemeContract(staticTokens, varName);
 
 createGlobalTheme(':root', staticVars, staticTokens);
-createGlobalTheme(':root, :root[data-theme="light"]', colorVars, { color: color.light });
-createGlobalTheme(':root[data-theme="dark"]', colorVars, { color: color.dark });
+createGlobalTheme(':root, :root[data-theme="light"]', themeVars, themeTokens.light);
+createGlobalTheme(':root[data-theme="dark"]', themeVars, themeTokens.dark);
 
 /** Typed CSS variable references. Use these in .css.ts files; never hardcode values. */
-export const vars = { ...colorVars, ...staticVars };
+export const vars = { ...themeVars, ...staticVars };

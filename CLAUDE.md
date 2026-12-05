@@ -25,7 +25,8 @@ Never use HeyOrca's real logos, customer logos or customer data. Use fictional o
   **ask or list it**. Don't silently redesign.
 - **No extras.** No new dependencies, packages, config files, features or copy without a reason stated in the plan.
   Keep the scaffold minimal. Ideas go in your summary as TODOs.
-- Commit on a feature branch. Never push or force-push unless asked.
+- Work on a feature branch, but **don't commit**. Leave changes uncommitted for Mark to review, and end each task
+  with a suggested commit message. Never push or force-push unless asked.
 
 ## Repo map
 
@@ -44,11 +45,13 @@ wireframes/             old local files, git-ignored, only read when asked
 ```
 
 Imports: components from `@heyorca/ui`, tokens from `@heyorca/ui/tokens`, global theme CSS from `@heyorca/ui/theme.css`.
+Stateful components in `@heyorca/ui` start with `'use client'`, because the app imports the package from Server Components.
 
 ## Styling rules
 
 - Styles live in vanilla-extract `.css.ts` files. No inline `style={}` for design values, no runtime CSS-in-JS, no Tailwind.
-- **Never hardcode** colours, gradients, shadows, spacing, radii or font sizes. Use `vars` from `@heyorca/ui/tokens`.
+- **Never hardcode** colours, gradients, shadows, spacing, radii, font sizes or layout widths. Use `vars` from `@heyorca/ui/tokens`.
+  Layout widths go in the `size` tokens, not literal px.
   New value → add it to `tokens.ts` (light AND dark for colours) and use it via `vars`.
 - Theme = `data-theme="light" | "dark"` on `<html>`, set before paint by `theme-script.ts`, switched with `setTheme()`.
   Every change must work in both themes.
@@ -73,6 +76,7 @@ Imports: components from `@heyorca/ui`, tokens from `@heyorca/ui/tokens`, global
 - Every interactive element is keyboard reachable with a visible `:focus-visible` style.
 - Text contrast ≥ 4.5:1 (3:1 for large text and UI boundaries) in both themes.
 - Respect `prefers-reduced-motion`.
+- A scroll container that holds visually hidden text needs `position: relative`, or the hidden text can widen the page.
 - Each new route gets a Playwright smoke test in `apps/web/e2e/` that runs axe in both themes.
 - Each new component gets a story (checked by the Storybook a11y addon) and a unit test.
 

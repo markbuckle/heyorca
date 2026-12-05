@@ -42,7 +42,7 @@ Requires Node 22+ and pnpm 11 (`corepack enable`).
 
 ```sh
 pnpm install
-pnpm dev          # web app on http://localhost:3000
+pnpm start        # web app on http://localhost:3000
 pnpm storybook    # component library on http://localhost:6006
 ```
 
@@ -50,7 +50,7 @@ pnpm storybook    # component library on http://localhost:6006
 
 | Script           | What it does                                                           |
 | ---------------- | ---------------------------------------------------------------------- |
-| `pnpm dev`       | Run the web app in development                                         |
+| `pnpm start`     | Run the web app in development                                         |
 | `pnpm build`     | Build the static export (`apps/web/out`)                               |
 | `pnpm lint`      | ESLint, then Prettier check                                            |
 | `pnpm format`    | Prettier write                                                         |
@@ -94,14 +94,12 @@ Planned, not created yet: `apps/api` (Laravel REST API) and `apps/mobile` (Expo 
 
 ## Roadmap
 
-## Roadmap
-
 Built one step at a time, with each page designed and approved before it's coded.
 
 | #   | Milestone                               | Status      | Progress         |
 | --- | --------------------------------------- | ----------- | ---------------- |
 | 1   | Scaffold                                | Done        | `██████████` 5/5 |
-| 2   | Landing page + Calendar (design → code) | In progress | `████░░░░░░` 2/5 |
+| 2   | Landing page + Calendar (design → code) | Done        | `██████████` 5/5 |
 | 3   | Custom icon set (Figma)                 | Not started | `░░░░░░░░░░` 0/4 |
 | 4   | Remaining dashboard pages               | Not started | `░░░░░░░░░░` 0/9 |
 | 5   | Laravel REST API                        | Not started | `░░░░░░░░░░` 0/4 |
@@ -120,13 +118,13 @@ Status: Done
 
 ### 2. Landing page + Calendar
 
-Status: In progress
+Status: Done
 
 - [x] Calendar page designed (light + dark, glow surfaces, orca theme toggle)
 - [x] Landing page designed (header, hero, footer)
-- [ ] Tokens and glow recipes extracted from the designs, with a contrast test
-- [ ] Components built in `@heyorca/ui` with stories and tests
-- [ ] Pages built at `/` and `/app/calendar`, with e2e + axe and keyboard tests in both themes
+- [x] Tokens and glow recipes extracted from the designs, with a contrast test
+- [x] Components built in `@heyorca/ui` with stories and tests
+- [x] Pages built at `/` and `/app/calendar`, with e2e + axe and keyboard tests in both themes
 
 ### 3. Custom icon set (Figma)
 
