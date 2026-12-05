@@ -31,8 +31,8 @@ export type ColorTokens = {
   brandSoft: string; // pks
   brandText: string; // pkt
   warning: string; // the "Reconnect accounts" dot
-  /** "Orca" in the header wordmarks: a left-to-right pink gradient, text-clipped. */
-  wordmarkAccent: string;
+  /** Pink gradient clipped to text: "Orca" in the wordmarks and the hero's accent word. */
+  textGradient: string;
   action: { primary: { bg: string; fg: string; divider: string } }; // pkb, onpkb, pkdiv
   /** Form field edge: three gradient stops, strong enough for the 3:1 UI boundary rule. */
   fieldEdge: { start: string; mid: string; end: string };
@@ -55,7 +55,7 @@ export const color: Record<ThemeName, ColorTokens> = {
     brandText: '#A3154F',
     warning: '#F59E0B',
     // Darker than the dark-theme stops so both ends keep 4.5:1 on white chrome.
-    wordmarkAccent: 'linear-gradient(90deg, #D8204A, #C41C86)',
+    textGradient: 'linear-gradient(90deg, #D8204A, #C41C86)',
     action: {
       primary: {
         bg: 'linear-gradient(170deg, #FF7AB8 0%, #F24D9C 100%)',
@@ -90,7 +90,7 @@ export const color: Record<ThemeName, ColorTokens> = {
     brandSoft: '#3A1426',
     brandText: '#FF8CC0',
     warning: '#F59E0B',
-    wordmarkAccent: 'linear-gradient(90deg, #FF3D5A, #E8409A)',
+    textGradient: 'linear-gradient(90deg, #FF3D5A, #E8409A)',
     action: {
       primary: {
         bg: '#FF5CA8',

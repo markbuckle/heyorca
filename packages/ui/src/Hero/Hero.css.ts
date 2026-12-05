@@ -47,9 +47,22 @@ export const title = style({
   letterSpacing: vars.letterSpacing.tightest,
 });
 
+/**
+ * The accent word: italic, with the same pink gradient as the wordmark's "Orca". The gradient only
+ * paints inside the box, so the right padding keeps the italic overhang (the "y" tail) visible and
+ * the matching negative margin keeps the word spacing unchanged.
+ */
 globalStyle(`${title} em`, {
-  color: vars.color.brandText,
   fontStyle: 'italic',
+  paddingRight: '0.1em',
+  marginRight: '-0.1em',
+  background: vars.color.textGradient,
+  backgroundClip: 'text',
+  WebkitBackgroundClip: 'text',
+  color: 'transparent',
+  '@media': {
+    '(forced-colors: active)': { background: 'none', color: 'CanvasText' },
+  },
 });
 
 export const lede = style({

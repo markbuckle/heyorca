@@ -8,7 +8,7 @@ import * as styles from './Hero.css';
 export type HeroProps = {
   /** The pill link above the heading, e.g. New + "Discover this week's social trends". */
   announcement: { badge: string; label: string; href: string };
-  /** The page heading (h1). Wrap a word in <em> to tint it pink. */
+  /** The page heading (h1). Wrap a word in <em> to give it the pink gradient. */
   title: ReactNode;
   lede: string;
   /** Small print under the form. */

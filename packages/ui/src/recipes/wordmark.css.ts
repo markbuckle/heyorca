@@ -17,7 +17,7 @@ export const wordmark = style({
 
 /** "Orca": pink gradient clipped to the text. Forced-colours mode falls back to plain text. */
 export const wordmarkAccent = style({
-  background: vars.color.wordmarkAccent,
+  background: vars.color.textGradient,
   backgroundClip: 'text',
   WebkitBackgroundClip: 'text',
   color: 'transparent',
